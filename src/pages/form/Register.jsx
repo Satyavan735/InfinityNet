@@ -1,114 +1,373 @@
 /* eslint-disable no-unused-vars */
 import React from "react";
-import { Box, Button, TextField } from "@mui/material";
-import { Formik } from "formik";
+import {
+  Box,
+  Button,
+  Checkbox,
+  FormControl,
+  FormControlLabel,
+  FormGroup,
+  FormHelperText,
+  IconButton,
+  Input,
+  InputAdornment,
+  InputLabel,
+  TextField,
+  Typography
+} from "@mui/material";
+import { Formik, useFormik } from "formik";
 import * as yup from "yup";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useNavigate } from "react-router-dom";
 import style from "../../assets/css/Login.module.css";
+import { faUser, faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
+
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faGoogle } from "@fortawesome/free-brands-svg-icons";
+import { Visibility, VisibilityOff } from "@mui/icons-material";
+
+const validationSchema = yup.object({
+  name: yup.string("Enter your name").required("Name is required"),
+  email: yup
+    .string("Enter your email")
+    .email("Enter a valid email")
+    .required("Email is required"),
+  password: yup
+    .string("Enter your password")
+    .min(8, "Password should be of minimum 8 characters length")
+    .required("Password is required"),
+  confirmpassword: yup
+    .string("Confirm your password")
+    .oneOf([yup.ref("password"), null], "Passwords must match")
+    .required("Confirm Password is required"),
+  terms: yup
+    .boolean()
+    .oneOf([true], "You must accept the terms and conditions")
+    .required("You must accept the terms and conditions")
+});
+
 const Register = () => {
+  const navigate = useNavigate();
+  const isNonMobile = useMediaQuery("(min-width:600px)");
+  const handleFormSubmit = (values) => {
+    console.log(values);
+  };
+  const handleLogin = () => {
+    // Simulate authentication (Replace this with actual authentication logic)
+    localStorage.setItem("isAuthenticated", "true");
+    navigate("/"); // Redirect to Dashboard after login
+  };
+  const [showPassword, setShowPassword] = React.useState(false);
+
+  const handleClickShowPassword = () => setShowPassword((show) => !show);
+
+  const handleMouseDownPassword = (event) => {
+    event.preventDefault();
+  };
+
+  const handleMouseUpPassword = (event) => {
+    event.preventDefault();
+  };
+  const formik = useFormik({
+    initialValues: {
+      name: "",
+      email: "",
+      password: "",
+      confirmpassword: "",
+      terms: false
+    },
+    validationSchema: validationSchema,
+    onSubmit: (values, { resetForm }) => {
+      console.log(values);
+      resetForm(); // ✅ Reset the form after submission
+    }
+  });
+  const getMarginBottom = (field) =>
+    formik.touched[field] && formik.errors[field] ? "10px" : "25px";
+
   return (
     <>
       <div className={style.main}>
         {/* <!-- Sign up form --> */}
         <section className={style.signup}>
           <div className={style.container}>
-            <div className={style["signup-content"]}>
+            <div
+              className={style["signup-content"]}
+              style={{ padding: "60px 0" }}
+            >
               <div className={style["signup-form"]}>
                 <h2 className={style["form-title"]}>Sign up</h2>
                 <form
-                  method="POST"
+                  onSubmit={formik.handleSubmit}
                   className={style["register-form"]}
                   id="register-form"
                 >
-                  <div className={style["form-group"]}>
-                    <label htmlFor="name">
-                      <i
-                        className={`${style.zmdi} ${style["zmdi-account"]} ${style["material-icons-name"]}`}
-                      ></i>
-                    </label>
-                    <input
-                      type="text"
+                  <div
+                    className={style["form-group"]}
+                    style={{ marginBottom: getMarginBottom("name") }}
+                  >
+                    <TextField
+                      fullWidth
                       name="name"
                       id="name"
+                      type="text"
                       placeholder="Your Name"
+                      sx={{
+                        "& input": { fontSize: "13px" } // Set font size for input
+                      }}
+                      slotProps={{
+                        input: {
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <FontAwesomeIcon
+                                icon={faUser}
+                                style={{ color: "black" }}
+                              />
+                            </InputAdornment>
+                          )
+                        }
+                      }}
+                      variant="standard"
+                      value={formik.values.name}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={formik.touched.name && Boolean(formik.errors.name)}
+                      helperText={formik.touched.name && formik.errors.name}
                     />
                   </div>
-                  <div className={style["form-group"]}>
-                    <label htmlFor="email">
-                      <i className={`${style.zmdi} ${style["zmdi-email"]}`}></i>
-                    </label>
-                    <input
-                      type="email"
+                  <div
+                    className={style["form-group"]}
+                    style={{ marginBottom: getMarginBottom("email") }}
+                  >
+                    <TextField
+                      fullWidth
                       name="email"
                       id="email"
+                      type="email"
                       placeholder="Your Email"
+                      sx={{
+                        "& input": { fontSize: "13px" } // Set font size for input
+                      }}
+                      slotProps={{
+                        input: {
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <FontAwesomeIcon
+                                icon={faEnvelope}
+                                style={{ color: "black" }}
+                              />
+                            </InputAdornment>
+                          )
+                        }
+                      }}
+                      variant="standard"
+                      value={formik.values.email}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={
+                        formik.touched.email && Boolean(formik.errors.email)
+                      }
+                      helperText={formik.touched.email && formik.errors.email}
                     />
                   </div>
-                  <div className={style["form-group"]}>
-                    <label htmlFor="pass">
-                      <i className={`${style.zmdi} ${style["zmdi-lock"]}`}></i>
-                    </label>
-                    <input
-                      type="password"
-                      name="pass"
-                      id="pass"
+                  <div
+                    className={style["form-group"]}
+                    style={{ marginBottom: getMarginBottom("password") }}
+                  >
+                    <TextField
+                      id="password"
+                      name="password"
                       placeholder="Password"
+                      type={showPassword ? "text" : "password"}
+                      variant="standard" // Ensures we get the default underline style
+                      fullWidth
+                      slotProps={{
+                        disableUnderline: true,
+                        input: {
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <FontAwesomeIcon
+                                icon={faLock}
+                                style={{ color: "black" }}
+                              />
+                            </InputAdornment>
+                          ),
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <IconButton
+                                aria-label={
+                                  showPassword
+                                    ? "hide the password"
+                                    : "display the password"
+                                }
+                                onClick={handleClickShowPassword}
+                                onMouseDown={handleMouseDownPassword}
+                                onMouseUp={handleMouseUpPassword}
+                              >
+                                {showPassword ? (
+                                  <VisibilityOff />
+                                ) : (
+                                  <Visibility />
+                                )}
+                              </IconButton>
+                            </InputAdornment>
+                          )
+                        }
+                      }}
+                      sx={{
+                        "& input": { fontSize: "13px", border: "none" } // Ensures input font size
+                      }}
+                      value={formik.values.password}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={
+                        formik.touched.password &&
+                        Boolean(formik.errors.password)
+                      }
+                      helperText={
+                        formik.touched.password && formik.errors.password
+                      }
                     />
                   </div>
-                  <div className={style["form-group"]}>
-                    <label htmlFor="re-pass">
-                      <i
-                        className={`${style.zmdi} ${style["zmdi-lock-outline"]}`}
-                      ></i>
-                    </label>
-                    <input
-                      type="password"
-                      name="re_pass"
-                      id="re_pass"
+                  <div
+                    className={style["form-group"]}
+                    style={{
+                      marginBottom:
+                        formik.touched.confirmpassword &&
+                        formik.errors.confirmpassword
+                          ? "0"
+                          : "25px"
+                    }}
+                  >
+                    <TextField
+                      id="confirmpassword"
+                      name="confirmpassword"
                       placeholder="Repeat your password"
+                      type={showPassword ? "text" : "password"}
+                      variant="standard" // Ensures we get the default underline style
+                      fullWidth
+                      slotProps={{
+                        disableUnderline: true,
+                        input: {
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <FontAwesomeIcon
+                                icon={faLock}
+                                style={{ color: "black" }}
+                              />
+                            </InputAdornment>
+                          ),
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <IconButton
+                                aria-label={
+                                  showPassword
+                                    ? "hide the password"
+                                    : "display the password"
+                                }
+                                onClick={handleClickShowPassword}
+                                onMouseDown={handleMouseDownPassword}
+                                onMouseUp={handleMouseUpPassword}
+                              >
+                                {showPassword ? (
+                                  <VisibilityOff />
+                                ) : (
+                                  <Visibility />
+                                )}
+                              </IconButton>
+                            </InputAdornment>
+                          )
+                        }
+                      }}
+                      sx={{
+                        "& input": { fontSize: "13px", border: "none" } // Ensures input font size
+                      }}
+                      value={formik.values.confirmpassword}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={
+                        formik.touched.confirmpassword &&
+                        Boolean(formik.errors.confirmpassword)
+                      }
+                      helperText={
+                        formik.touched.confirmpassword &&
+                        formik.errors.confirmpassword
+                      }
                     />
                   </div>
-                  <div className={style["form-group"]}>
-                    <input
-                      type="checkbox"
-                      name="agree-term"
-                      id="agree-term"
-                      className={style["agree-term"]}
-                    />
-                    <label
-                      htmlFor="agree-term"
-                      className={style["label-agree-term"]}
+                  <div
+                    className={style["form-group"]}
+                    style={{ marginBottom: getMarginBottom("terms") }}
+                  >
+                    <FormControl
+                      component="fieldset"
+                      error={
+                        formik.touched.terms && Boolean(formik.errors.terms)
+                      }
                     >
-                      <span>
-                        <span></span>
-                      </span>
-                      I agree all statements in
-                      <a href="#" className={style["term-service"]}>
-                        Terms of service
-                      </a>
-                    </label>
+                      <FormGroup>
+                        <FormControlLabel
+                          sx={{ mt: "13px" }}
+                          control={
+                            <Checkbox
+                              name="terms"
+                              checked={formik.values.terms}
+                              onChange={formik.handleChange}
+                              onBlur={formik.handleBlur}
+                            />
+                          }
+                          label=<Typography
+                            sx={{
+                              fontSize: "13px",
+                              display: "flex",
+                              alignItems: "center",
+                              whiteSpace: "nowrap"
+                            }}
+                          >
+                            I agree all statements in&nbsp;
+                            <a className={style["term-service"]} href="/terms">
+                              Terms of service
+                            </a>
+                          </Typography>
+                        />
+                        {formik.touched.terms && formik.errors.terms && (
+                          <FormHelperText sx={{ mt: "0", ml: "30px" }}>
+                            {formik.errors.terms}
+                          </FormHelperText>
+                        )}
+                      </FormGroup>
+                    </FormControl>
                   </div>
                   <div
                     className={`${style["form-group"]} ${style["form-button"]}`}
                   >
-                    <input
+                    <button
                       type="submit"
                       name="signup"
                       id="signup"
                       className={style["form-submit"]}
-                      value="Register"
-                    />
+                      style={{ marginTop: "0" }}
+                    >
+                      Register
+                    </button>
+                    <Typography
+                      sx={{
+                        fontSize: "13px",
+                        mt: "14px"
+                      }}
+                    >
+                      Already have an account?{" "}
+                      <a className={style["signup-image-link"]} href="/login">
+                        Sign in here!
+                      </a>
+                    </Typography>
                   </div>
                 </form>
               </div>
               <div className={style["signup-image"]}>
                 <figure>
-                  <img src="images/signup-image.jpg" alt="sing up image" />
+                  <img src="/images/sign_up.svg" alt="sing up image" />
                 </figure>
-                <a href="#" className={style["signup-image-link"]}>
-                  I am already member
-                </a>
               </div>
             </div>
           </div>
