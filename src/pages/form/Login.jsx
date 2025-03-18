@@ -15,7 +15,7 @@ import {
   Typography
 } from "@mui/material";
 import { Formik, useFormik } from "formik";
-import * as yup from "yup";
+import * as yup from "yup"; //Used for validation
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useNavigate } from "react-router-dom";
 import style from "../../assets/css/Login.module.css";
