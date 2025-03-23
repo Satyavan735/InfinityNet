@@ -18,13 +18,15 @@ import {
 import { Formik, useFormik } from "formik";
 import * as yup from "yup";
 import useMediaQuery from "@mui/material/useMediaQuery";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import style from "../../assets/css/Login.module.css";
 import { faUser, faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGoogle } from "@fortawesome/free-brands-svg-icons";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
+import { registerUser } from "../../api/api";
+import { toast } from "react-toastify";
 
 const validationSchema = yup.object({
   name: yup.string("Enter your name").required("Name is required"),
@@ -49,14 +51,7 @@ const validationSchema = yup.object({
 const Register = () => {
   const navigate = useNavigate();
   const isNonMobile = useMediaQuery("(min-width:600px)");
-  const handleFormSubmit = (values) => {
-    console.log(values);
-  };
-  const handleLogin = () => {
-    // Simulate authentication (Replace this with actual authentication logic)
-    localStorage.setItem("isAuthenticated", "true");
-    navigate("/"); // Redirect to Dashboard after login
-  };
+
   const [showPassword, setShowPassword] = React.useState(false);
 
   const handleClickShowPassword = () => setShowPassword((show) => !show);
@@ -68,6 +63,28 @@ const Register = () => {
   const handleMouseUpPassword = (event) => {
     event.preventDefault();
   };
+  const handleFormSubmit = async (values, { resetForm }) => {
+    try {
+      const response = await registerUser({
+        name: values.name,
+        email: values.email,
+        password: values.password
+      });
+      if (response.data.message === "User registered successfully") {
+        toast.success("Registration successful! Please login.", {
+          position: "top-center",
+          autoClose: 3000,
+          onClose: () => setTimeout(navigate("/login"), 3000)
+        });
+      }
+
+      resetForm(); // Reset the form after successful submission
+    } catch (error) {
+      toast.error(error.message, {
+        position: "top-center"
+      });
+    }
+  };
   const formik = useFormik({
     initialValues: {
       name: "",
@@ -77,10 +94,7 @@ const Register = () => {
       terms: false
     },
     validationSchema: validationSchema,
-    onSubmit: (values, { resetForm }) => {
-      console.log(values);
-      resetForm(); // ✅ Reset the form after submission
-    }
+    onSubmit: handleFormSubmit
   });
   const getMarginBottom = (field) =>
     formik.touched[field] && formik.errors[field] ? "10px" : "25px";
@@ -357,9 +371,9 @@ const Register = () => {
                       }}
                     >
                       Already have an account?{" "}
-                      <a className={style["signup-image-link"]} href="/login">
+                      <Link className={style["signup-image-link"]} to="/login">
                         Sign in here!
-                      </a>
+                      </Link>
                     </Typography>
                   </div>
                 </form>

@@ -17,13 +17,16 @@ import {
 import { Formik, useFormik } from "formik";
 import * as yup from "yup"; //Used for validation
 import useMediaQuery from "@mui/material/useMediaQuery";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import style from "../../assets/css/Login.module.css";
 import { faUser, faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGoogle } from "@fortawesome/free-brands-svg-icons";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
+import { AuthProvider } from "../../api/AuthProvider";
+import { useAuth } from "../../api/useAuth";
+import { toast } from "react-toastify";
 
 const validationSchema = yup.object({
   email: yup
@@ -38,13 +41,25 @@ const validationSchema = yup.object({
 const Login = () => {
   const navigate = useNavigate();
   const isNonMobile = useMediaQuery("(min-width:600px)");
-  const handleFormSubmit = (values) => {
-    console.log(values);
-  };
-  const handleLogin = () => {
-    // Simulate authentication (Replace this with actual authentication logic)
-    localStorage.setItem("isAuthenticated", "true");
-    navigate("/"); // Redirect to Dashboard after login
+  const { login } = useAuth();
+  const handleLogin = async (values, { resetForm }) => {
+    try {
+      const response = await login({
+        email: values.email,
+        password: values.password
+      });
+      if (response.data.message === "Login successful") {
+        console.log(response.data.message);
+        navigate("/"); // Redirect to Dashboard after login
+      }
+
+      resetForm(); // Reset the form after successful submission
+    } catch (error) {
+      console.log(error);
+      toast.error(error.message, {
+        position: "top-center"
+      });
+    }
   };
   const [showPassword, setShowPassword] = React.useState(false);
 
@@ -64,10 +79,7 @@ const Login = () => {
       rememberMe: false
     },
     validationSchema: validationSchema,
-    onSubmit: (values, { resetForm }) => {
-      console.log(values);
-      resetForm(); // ✅ Reset the form after submission
-    }
+    onSubmit: handleLogin
   });
 
   return (
@@ -231,25 +243,25 @@ const Login = () => {
                     </Typography>
                     <ul className={style.socials}>
                       <li>
-                        <a href="#">
+                        <Link to="#">
                           <i
                             className={`${style["display-flex-center"]} ${style.zmdi} ${style["zmdi-google"]}`}
                           >
                             <FontAwesomeIcon icon={faGoogle} />
                           </i>
-                        </a>
+                        </Link>
                       </li>
                     </ul>
                   </div>
                   <div className={style.register_link}>
                     <Typography sx={{ fontSize: "13px", mt: "14px" }}>
                       Don't have an account?
-                      <a
+                      <Link
                         className={style["signup-image-link"]}
-                        href="/register"
+                        to="/register"
                       >
                         Sign up here!
-                      </a>
+                      </Link>
                     </Typography>
                   </div>
                 </form>

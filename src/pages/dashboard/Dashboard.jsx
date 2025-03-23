@@ -1,8 +1,11 @@
 import { Box } from "@mui/material";
 import React from "react";
 import Header from "../../components/Header";
+import { AuthProvider } from "../../api/AuthProvider";
+import { useAuth } from "../../api/useAuth";
 
 const Dashboard = () => {
+  const { logout } = useAuth();
   return (
     <Box m="10px">
       <Box display="flex" justifyContent="space-between" alignItems="center">
@@ -121,6 +124,10 @@ const Dashboard = () => {
         possimus quisquam numquam! Officiis dolores explicabo similique vitae
         cum?
       </p>
+      <div>
+        <h1>Welcome to the App</h1>
+        <button onClick={logout}>Logout</button>
+      </div>
     </Box>
   );
 };

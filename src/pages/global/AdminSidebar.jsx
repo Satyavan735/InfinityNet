@@ -188,7 +188,11 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
                   width="80px"
                   height="80px"
                   src={`/images/user.png`}
-                  style={{ cursor: "pointer", borderRadius: "50%" }}
+                  style={{
+                    cursor: "pointer",
+                    borderRadius: "50%",
+                    marginLeft: 0
+                  }}
                 />
                 <Typography
                   variant="h2"
