@@ -44,18 +44,19 @@ const Login = () => {
   const { login } = useAuth();
   const handleLogin = async (values, { resetForm }) => {
     try {
-      const response = await login({
+      const role = await login({
         email: values.email,
         password: values.password
       });
-      if (response.data.message === "Login successful") {
-        console.log(response.data.message);
-        navigate("/"); // Redirect to Dashboard after login
+      //Redirect based on role
+      if (role === "ADMIN") {
+        navigate("/admin"); // Redirect to Dashboard after login
+      } else {
+        navigate("/customer");
       }
 
       resetForm(); // Reset the form after successful submission
     } catch (error) {
-      console.log(error);
       toast.error(error.message, {
         position: "top-center"
       });

@@ -6,7 +6,8 @@ import { getAuthHeaders } from "./api";
 const API_BASE_URL = "http://localhost:8080"; // Backend URL
 
 export const AuthProvider = ({ children }) => {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  // const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
   // Function to check token validity
@@ -15,10 +16,20 @@ export const AuthProvider = ({ children }) => {
       const response = await axios.get(`${API_BASE_URL}/auth/validate-token`, {
         headers: { Authorization: `Bearer ${token}` }
       });
-      setIsAuthenticated(response.data.valid);
+      // setIsAuthenticated(response.data.valid);
+      if (response.data.valid) {
+        const role = localStorage.getItem("role");
+        setUser({ token, role });
+      } else {
+        localStorage.removeItem("token");
+        localStorage.removeItem("role");
+        setUser(null);
+      }
     } catch (error) {
-      setIsAuthenticated(false);
+      // setIsAuthenticated(false);
       localStorage.removeItem("token"); // Remove invalid token
+      localStorage.removeItem("role");
+      setUser(null);
     } finally {
       setLoading(false);
     }
@@ -37,11 +48,13 @@ export const AuthProvider = ({ children }) => {
   const login = async (userData) => {
     try {
       const response = await axios.post(`${API_BASE_URL}/auth/login`, userData);
-      if (response.data.token) {
+      if (response.data.token && response.data.role) {
         localStorage.setItem("token", response.data.token);
-        setIsAuthenticated(true); // ✅ Set authenticated to true after login
+        localStorage.setItem("role", response.data.role);
+        setUser({ token: response.data.token, role: response.data.role });
+        return response.data.role; //Return role for redirection
+        // setIsAuthenticated(true); // ✅ Set authenticated to true after login
       }
-      return response;
     } catch (error) {
       console.log(error.response?.data?.message);
       throw new Error(
@@ -65,12 +78,15 @@ export const AuthProvider = ({ children }) => {
       console.error("Logout failed:", error);
     } finally {
       localStorage.removeItem("token");
-      setIsAuthenticated(false);
+      localStorage.removeItem("role");
+      setUser(null);
+      // setIsAuthenticated(false);
     }
   };
 
   return (
-    <AuthContext.Provider value={{ isAuthenticated, login, logout, loading }}>
+    //isAuthenticated
+    <AuthContext.Provider value={{ user, login, logout, loading }}>
       {children}
     </AuthContext.Provider>
   );

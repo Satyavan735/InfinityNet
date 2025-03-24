@@ -11,12 +11,20 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { AuthProvider } from "./api/AuthProvider.jsx";
 import { useAuth } from "./api/useAuth";
+import CustomerDashboard from "./pages/dashboard/CustomerDashboard.jsx";
 
-const ProtectedRoute = ({ element }) => {
-  const { isAuthenticated, loading } = useAuth();
+const ProtectedRoute = ({ element, allowedRoles }) => {
+  // const { isAuthenticated, loading } = useAuth();
+  const { user, loading } = useAuth();
 
   if (loading) return <div>Loading...</div>; // Show loading while checking auth state
-  return isAuthenticated ? element : <Navigate to="/login" replace />;
+  if (!user) return <Navigate to="/login" replace />;
+  // return isAuthenticated ? element : <Navigate to="/login" replace />;
+  return allowedRoles.includes(user.role) ? (
+    element
+  ) : (
+    <Navigate to="/login" replace />
+  );
 };
 const Root = () => {
   return (
@@ -27,7 +35,26 @@ const Root = () => {
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            <Route path="/*" element={<ProtectedRoute element={<App />} />} />
+            {/*Role-Based Redirection */}
+            <Route
+              path="/admin/*"
+              element={
+                <ProtectedRoute element={<App />} allowedRoles={["ADMIN"]} />
+              }
+            />
+            <Route
+              path="/customer/*"
+              element={
+                <ProtectedRoute
+                  element={<CustomerDashboard />}
+                  allowedRoles={["USER"]}
+                />
+              }
+            />
+            {/* Default Route Handling */}
+            <Route path="/" element={<RedirectBasedOnRole />} />
+
+            {/*              <Route path="/*" element={<ProtectedRoute element={<App />} />} /> */}
           </Routes>
         </BrowserRouter>
       </AuthProvider>
@@ -35,6 +62,16 @@ const Root = () => {
   );
 };
 export default Root;
+
+const RedirectBasedOnRole = () => {
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/login" replace />;
+  return user.role === "ADMIN" ? (
+    <Navigate to="/admin" replace />
+  ) : (
+    <Navigate to="/customer" replace />
+  );
+};
 
 // Prevent multiple createRoot() calls
 const container = document.getElementById("root");
