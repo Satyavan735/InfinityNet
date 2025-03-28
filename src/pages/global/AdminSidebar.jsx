@@ -128,7 +128,12 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
           minHeight: "100vh"
         },
         "& .ps-menu-button": {
-          padding: "8px 20px !important"
+          padding: "8px 20px !important",
+          color:
+            theme.palette.mode === "dark"
+              ? `${colors.grey[100]} !important`
+              : "#333 !important",
+          background: "transparent !important"
         },
         "& .ps-menu-button:hover": {
           color: "#868dfb !important",
@@ -140,7 +145,10 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
         "& .ps-submenu-content": {
           background: isLightMode
             ? `#F8F8F8 !important`
-            : `${colors.primary[600]} !important`
+            : `${colors.primary[600]} !important`,
+          ...(theme.palette.mode === "dark" && {
+            color: colors.grey[100] + " !important"
+          }) // Apply text color only in dark mode
         }
       }}
     >
@@ -236,7 +244,7 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
             {/* Dashboard */}
             <Item
               title="Dashboard"
-              to="/"
+              to="/admin/"
               icon={<FontAwesomeIcon icon={faHouse} />}
               selected={selected}
               setSelected={setSelected}
@@ -255,14 +263,14 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
             >
               <Item
                 title="Live"
-                to="/live"
+                to="/admin/live"
                 icon={<CellTowerRoundedIcon />}
                 selected={selected}
                 setSelected={setSelected}
               />
               <Item
                 title="PPPoE Secret"
-                to="/pppoe-secret"
+                to="/admin/pppoe-secret"
                 icon={<FontAwesomeIcon icon={faEthernet} />}
                 selected={selected}
                 setSelected={setSelected}
@@ -282,14 +290,14 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
             >
               <Item
                 title="All Customer Details"
-                to="/customer-details"
+                to="/admin/customer-details"
                 icon={<FontAwesomeIcon icon={faAddressBook} />}
                 selected={selected}
                 setSelected={setSelected}
               />
               <Item
                 title="Manage Customer"
-                to="/manage-customer"
+                to="/admin/manage-customer"
                 icon={<ManageAccountsRoundedIcon />}
                 selected={selected}
                 setSelected={setSelected}
@@ -308,21 +316,21 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
             >
               <Item
                 title="All Reported Issues"
-                to="/all-reported-issues"
+                to="/admin/all-reported-issues"
                 icon={<FontAwesomeIcon icon={faTriangleExclamation} />}
                 selected={selected}
                 setSelected={setSelected}
               />
               <Item
                 title="Staff Allocation"
-                to="/staff-allocation"
+                to="/admin/staff-allocation"
                 icon={<SupportAgentRoundedIcon />}
                 selected={selected}
                 setSelected={setSelected}
               />
               <Item
                 title="Troubleshooting Status"
-                to="/troubleshooting-status"
+                to="/admin/troubleshooting-status"
                 icon={<MonitorHeartRoundedIcon />}
                 selected={selected}
                 setSelected={setSelected}
@@ -339,7 +347,7 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
             </Typography>
             <Item
               title="Invoices Balances"
-              to="/invoices-balances"
+              to="/admin/invoices-balances"
               icon={<FontAwesomeIcon icon={faFileInvoiceDollar} />}
               selected={selected}
               setSelected={setSelected}
@@ -356,7 +364,7 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
             </Typography>
             <Item
               title="Income"
-              to="/income"
+              to="/admin/income"
               icon={<ArchiveRoundedIcon />}
               selected={selected}
               setSelected={setSelected}
@@ -364,7 +372,7 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
             />
             <Item
               title="Expenses"
-              to="/expenses"
+              to="/admin/expenses"
               icon={<FontAwesomeIcon icon={faShareFromSquare} />}
               selected={selected}
               setSelected={setSelected}
@@ -372,7 +380,7 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
             />
             <Item
               title="Staff Invoices"
-              to="/staff-invoices"
+              to="/admin/staff-invoices"
               icon={<FontAwesomeIcon icon={faWallet} />}
               selected={selected}
               setSelected={setSelected}
@@ -392,21 +400,21 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
             >
               <Item
                 title="Inbox"
-                to="/inbox"
+                to="/admin/inbox"
                 icon={<FontAwesomeIcon icon={faInbox} />}
                 selected={selected}
                 setSelected={setSelected}
               />
               <Item
                 title="Outbox"
-                to="/outbox"
+                to="/admin/outbox"
                 icon={<FontAwesomeIcon icon={faPaperPlane} />}
                 selected={selected}
                 setSelected={setSelected}
               />
               <Item
                 title="Balance Reminder"
-                to="/balance-reminder"
+                to="/admin/balance-reminder"
                 icon={<MarkUnreadChatAltRoundedIcon />}
                 selected={selected}
                 setSelected={setSelected}
@@ -423,7 +431,7 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
             </Typography>
             <Item
               title="All Payment Details"
-              to="/payment-details"
+              to="/admin/payment-details"
               icon={<FontAwesomeIcon icon={faMoneyCheckDollar} />}
               selected={selected}
               setSelected={setSelected}
@@ -431,7 +439,7 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
             />
             <Item
               title="Receipts & Dues"
-              to="/receipts-dues"
+              to="/admin/receipts-dues"
               icon={<FontAwesomeIcon icon={faReceipt} />}
               selected={selected}
               setSelected={setSelected}
@@ -457,21 +465,21 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
             >
               <Item
                 title="Company Details"
-                to="/company-details"
+                to="/admin/company-details"
                 icon={<AddBusinessRoundedIcon />}
                 selected={selected}
                 setSelected={setSelected}
               />
               <Item
                 title="Admin Details"
-                to="/admin-details"
+                to="/admin/admin-details"
                 icon={<FontAwesomeIcon icon={faUserTie} />}
                 selected={selected}
                 setSelected={setSelected}
               />
               <Item
                 title="Manage Internet Plans"
-                to="/manage-internet-plans"
+                to="/admin/manage-internet-plans"
                 icon={<FontAwesomeIcon icon={faTachographDigital} />}
                 selected={selected}
                 setSelected={setSelected}
@@ -489,14 +497,14 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
             >
               <Item
                 title="Server Details"
-                to="/server-details"
+                to="/admin/server-details"
                 icon={<DnsRoundedIcon />}
                 selected={selected}
                 setSelected={setSelected}
               />
               <Item
                 title="Staff Details"
-                to="/staff-details"
+                to="/admin/staff-details"
                 icon={<FontAwesomeIcon icon={faIdCard} />}
                 selected={selected}
                 setSelected={setSelected}
@@ -507,7 +515,7 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
             {/* Reports */}
             <Item
               title="Reports"
-              to="/reports"
+              to="/admin/reports"
               icon={<FontAwesomeIcon icon={faChartPie} />}
               selected={selected}
               setSelected={setSelected}

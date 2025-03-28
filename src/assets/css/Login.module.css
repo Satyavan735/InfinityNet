@@ -115,6 +115,10 @@ body {
   font-family: "Source Sans Pro", sans-serif;
   overflow: hidden;
 }
+.sign-in,
+.signup {
+  background: #f8f8f8 !important;
+}
 
 .container {
   width: 900px;
@@ -219,7 +223,7 @@ body {
 }
 
 .form-title {
-  margin-bottom: 33px;
+  margin-bottom: 33px !important;
 }
 
 .signup-image {

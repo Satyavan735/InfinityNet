@@ -210,7 +210,7 @@ export const themeSettings = mode => {
           })
     },
     typography: {
-      fontFamily: ["Source Sans 3", "sans-serif"].join(","),
+      fontFamily: ["Source Sans Pro", "sans-serif"].join(","),
       fontSize: 13,
       h1: {
         fontFamily: ["Source Sans Pro", "sans-serif"].join(","),

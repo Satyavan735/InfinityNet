@@ -102,7 +102,7 @@ const Login = () => {
               </div>
 
               <div className={style["signin-form"]}>
-                <h2 className={style["form-title"]}>Sign In</h2>
+                <h2 className={`${style["form-title"]} fw-bold`}>Sign In</h2>
                 <form
                   onSubmit={formik.handleSubmit}
                   className={style["register-form"]}
@@ -182,7 +182,14 @@ const Login = () => {
                         }
                       }}
                       sx={{
-                        "& input": { fontSize: "13px", border: "none" } // Ensures input font size
+                        "& input": {
+                          fontSize: "13px",
+                          borderBottom: "none"
+                        },
+                        "& .MuiInputBase-root input:focus": {
+                          borderBottom: "none !important",
+                          outline: "none !important"
+                        } // Ensures input font size
                       }}
                       value={formik.values.password}
                       onChange={formik.handleChange}

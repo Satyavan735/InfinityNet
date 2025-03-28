@@ -43,14 +43,20 @@ import {
   faCircleUser,
   faUser,
   faEnvelope,
-  faLock
+  faLock,
+  faPhone,
+  faChevronRight,
+  faChevronLeft,
+  faArrowUp
 } from "@fortawesome/free-solid-svg-icons";
 import { faCircle } from "@fortawesome/free-regular-svg-icons";
 import {
   faGithub,
   faFacebook,
   faTwitter,
-  faGoogle
+  faGoogle,
+  faInstagram,
+  faLinkedin
 } from "@fortawesome/free-brands-svg-icons";
 
 // Add icons to the library once, making them globally available
@@ -82,7 +88,13 @@ library.add(
   faUser,
   faEnvelope,
   faLock,
-  faGoogle
+  faGoogle,
+  faInstagram,
+  faLinkedin,
+  faPhone,
+  faChevronRight,
+  faChevronLeft,
+  faArrowUp
 );
 
 export {
@@ -134,5 +146,11 @@ export {
   faUser,
   faEnvelope,
   faLock,
-  faGoogle
+  faGoogle,
+  faInstagram,
+  faLinkedin,
+  faPhone,
+  faChevronRight,
+  faChevronLeft,
+  faArrowUp
 };
