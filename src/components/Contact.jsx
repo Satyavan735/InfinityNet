@@ -13,7 +13,7 @@ const Contact = ({ className }) => {
       <PageTitle
         title={"Contact"}
         desc={
-          "dffdddddddddddddddg  ly plans designed to fit your needs. Whether you need unlimited browsing, seamless streaming, or gaming at ultra-fast speeds, we have the perfect plan for you. Enjoy reliable connectivity, no hidden charges, and 24/7 customer support. Upgrade today and experience the fastest internet at the best price! 🚀"
+          "plans designed to fit your needs. Whether you need unlimited browsing, seamless streaming, or gaming at ultra-fast speeds, we have the perfect plan for you. Enjoy reliable connectivity, no hidden charges, and 24/7 customer support. Upgrade today and experience the fastest internet at the best price! 🚀"
         }
       />
       {/* <!-- Contact Section --> */}
@@ -35,7 +35,10 @@ const Contact = ({ className }) => {
                     />
 
                     <h3>Address</h3>
-                    <p>A108 Adam Street, New York, NY 535022</p>
+                    <p>
+                      133, Peshwa, 2nd Floor, Sinhgad Rd, near Chaitanya
+                      Hospital, Pune, Maharashtra 411030
+                    </p>
                   </div>
                 </div>
 
@@ -52,7 +55,7 @@ const Contact = ({ className }) => {
                     />
 
                     <h3>Call Us</h3>
-                    <p>+1 5589 55488 55</p>
+                    <p>+918983561502</p>
                   </div>
                 </div>
 
@@ -69,7 +72,7 @@ const Contact = ({ className }) => {
                     />
 
                     <h3>Email Us</h3>
-                    <p>info@example.com</p>
+                    <p>infinitynet@gmail.com</p>
                   </div>
                 </div>
               </div>

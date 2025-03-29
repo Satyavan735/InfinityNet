@@ -2,7 +2,7 @@ import {
   faChevronRight,
   faChevronLeft,
   FontAwesomeIcon
-} from "../../assets/js/icons";
+} from "../assets/js/icons";
 import React from "react";
 
 const Hero = () => {
@@ -36,11 +36,13 @@ const Hero = () => {
                   <h2>Welcome to InfinityNet </h2>
 
                   <p>
-                    Ut velit est quam dolor ad a aliquid qui aliquid. Sequi ea
-                    ut et est quaerat sequi nihil ut aliquam. Occaecati alias
-                    dolorem mollitia ut. Similique ea voluptatem. Esse
-                    doloremque accusamus repellendus deleniti vel. Minus et
-                    tempore modi architecto.
+                    Experience the power of seamless connectivity with
+                    InfinityNet! We are committed to delivering fast, reliable,
+                    and flexible internet to keep you connected effortlessly.
+                    Whether you're working, streaming, or gaming, enjoy
+                    ultra-fast speeds with the ability to boost your speed
+                    instantly whenever you need it. Welcome to a world of
+                    limitless possibilities! 🚀
                   </p>
                   <a href="#about" className="btn-get-started">
                     Read More
@@ -51,13 +53,15 @@ const Hero = () => {
               {/* Slide 2 */}
               <div className="carousel-item">
                 <div className="carousel-container">
-                  <h2>Lorem Ipsum Dolor</h2>
+                  <h2>Uninterrupted Connectivity, Anytime You Need It!</h2>
                   <p>
-                    Ut velit est quam dolor ad a aliquid qui aliquid. Sequi ea
-                    ut et est quaerat sequi nihil ut aliquam. Occaecati alias
-                    dolorem mollitia ut. Similique ea voluptatem. Esse
-                    doloremque accusamus repellendus deleniti vel. Minus et
-                    tempore modi architecto.
+                    Stay connected without limits with InfinityNet’s
+                    ultra-reliable network. Whether you're working on important
+                    projects, streaming in 4K, or gaming with friends, our
+                    high-speed, low-latency internet ensures a smooth and stable
+                    connection at all times. No more dropped connections or slow
+                    speeds—just seamless browsing, streaming, and gaming
+                    whenever you need it!
                   </p>
                   <a href="#about" className="btn-get-started">
                     Read More
@@ -68,13 +72,14 @@ const Hero = () => {
               {/* Slide 3 */}
               <div className="carousel-item">
                 <div className="carousel-container">
-                  <h2>Sequi ea ut et est quaerat</h2>
+                  <h2>Speed On Demand – Boost Instantly!</h2>
                   <p>
-                    Ut velit est quam dolor ad a aliquid qui aliquid. Sequi ea
-                    ut et est quaerat sequi nihil ut aliquam. Occaecati alias
-                    dolorem mollitia ut. Similique ea voluptatem. Esse
-                    doloremque accusamus repellendus deleniti vel. Minus et
-                    tempore modi architecto.
+                    Need an extra burst of speed? With InfinityNet, you can
+                    boost your internet speed instantly whenever you need it.
+                    Whether you're downloading large files, hosting a virtual
+                    meeting, or enjoying high-performance gaming, our flexible
+                    plans allow you to upgrade in real time for the ultimate
+                    internet experience. Stay ahead, stay connected! 🚀
                   </p>
                   <a href="#about" className="btn-get-started">
                     Read More

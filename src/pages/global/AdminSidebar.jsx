@@ -195,7 +195,8 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
                   alt="admin-profile"
                   width="80px"
                   height="80px"
-                  src={`/images/user.png`}
+                  // src={`/images/user.png`}
+                  src={`https://bootdey.com/img/Content/avatar/avatar7.png`}
                   style={{
                     cursor: "pointer",
                     borderRadius: "50%",
@@ -208,10 +209,10 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
                   fontWeight="bold"
                   sx={{ mt: 1 }}
                 >
-                  Ed Roh
+                  Raj Mane
                 </Typography>
                 <Typography variant="h5" color={colors.greenAccent[500]}>
-                  Vp Fancy Admin
+                  raj123@gmail.com
                 </Typography>
               </Box>
             )}

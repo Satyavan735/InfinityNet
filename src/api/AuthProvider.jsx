@@ -19,16 +19,20 @@ export const AuthProvider = ({ children }) => {
       // setIsAuthenticated(response.data.valid);
       if (response.data.valid) {
         const role = localStorage.getItem("role");
-        setUser({ token, role });
+        const user_data = JSON.parse(localStorage.getItem("user_data"));
+
+        setUser({ token, role, user_data });
       } else {
         localStorage.removeItem("token");
         localStorage.removeItem("role");
+
         setUser(null);
       }
     } catch (error) {
       // setIsAuthenticated(false);
       localStorage.removeItem("token"); // Remove invalid token
       localStorage.removeItem("role");
+
       setUser(null);
     } finally {
       setLoading(false);
@@ -48,10 +52,19 @@ export const AuthProvider = ({ children }) => {
   const login = async (userData) => {
     try {
       const response = await axios.post(`${API_BASE_URL}/auth/login`, userData);
+
       if (response.data.token && response.data.role) {
         localStorage.setItem("token", response.data.token);
         localStorage.setItem("role", response.data.role);
-        setUser({ token: response.data.token, role: response.data.role });
+        localStorage.setItem(
+          "user_data",
+          JSON.stringify(response.data.user_data)
+        );
+        setUser({
+          token: response.data.token,
+          role: response.data.role,
+          user_data: response.data.user_data
+        });
         return response.data.role; //Return role for redirection
         // setIsAuthenticated(true); // ✅ Set authenticated to true after login
       }
@@ -79,6 +92,7 @@ export const AuthProvider = ({ children }) => {
     } finally {
       localStorage.removeItem("token");
       localStorage.removeItem("role");
+
       setUser(null);
       // setIsAuthenticated(false);
     }

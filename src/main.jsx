@@ -13,11 +13,6 @@ import { AuthProvider } from "./api/AuthProvider.jsx";
 import { useAuth } from "./api/useAuth";
 import CustomerDashboard from "./pages/dashboard/CustomerDashboard.jsx";
 import LandingPage from "./pages/global/LandingPage.jsx";
-// import Home from "./pages/Pages_Customer/Home.jsx";
-// import About from "./pages/Pages_Customer/About.jsx";
-// import Features from "./pages/Pages_Customer/Features.jsx";
-// import Services from "./pages/Pages_Customer/Services.jsx";
-import Pricing from "./pages/Pages_Customer/Pricing.jsx";
 
 // Bootstrap
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -54,18 +49,18 @@ import $ from "jquery";
 import "animate.css";
 
 import { StyledEngineProvider } from "@mui/material/styles";
-import AboutUs from "./pages/WebPages/AboutUs.jsx";
-import Home from "./pages/WebPages/Home.jsx";
-import Features from "./pages/WebPages/Features.jsx";
-import Services from "./pages/WebPages/Services.jsx";
-import About from "./pages/Pages_Customer/About.jsx";
-import PricingPlans from "./pages/WebPages/PricingPlans.jsx";
-import Contact from "./pages/WebPages/Contact.jsx";
+
+import Home from "./components/Home.jsx";
+import AboutUs from "./components/AboutUs.jsx";
+import Features from "./components/Features.jsx";
+import Services from "./components/Services.jsx";
+import PricingPlans from "./components/PricingPlans.jsx";
+import Contact from "./components/Contact.jsx";
+import Profile from "./components/Profile.jsx";
 
 const ProtectedRoute = ({ element, allowedRoles }) => {
   // const { isAuthenticated, loading } = useAuth();
   const { user, loading } = useAuth();
-
   if (loading) return <div>Loading...</div>; // Show loading while checking auth state
   if (!user) return <Navigate to="/login" replace />;
   // return isAuthenticated ? element : <Navigate to="/login" replace />;
@@ -114,12 +109,15 @@ const Root = () => {
                 }
               >
                 <Route index element={<Home />} />
-                {/* Default Page when /customer is visited */}
-                <Route path="about" element={<About />} />
+                <Route path="about" element={<AboutUs />} />
                 <Route path="features" element={<Features />} />
                 <Route path="services" element={<Services />} />
-                <Route path="pricing" element={<Pricing />} />
-                <Route path="contact" element={<Contact />} />
+                <Route path="pricing" element={<PricingPlans />} />
+                <Route
+                  path="contact"
+                  element={<Contact className={"section-padding"} />}
+                />
+                <Route path="profile" element={<Profile />} />
               </Route>
               {/* Default Route Handling */}
               {/* <Route path="/" element={<RedirectBasedOnRole />} /> */}

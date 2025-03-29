@@ -1,15 +1,9 @@
 import React, { useEffect, useState } from "react";
 import "../../assets/css/customer_main.css";
 import CustomerEvents from "../../assets/js/CustomerEvents";
-import TopbarCustomer from "../WebPages/TopbarCustomer";
-import Home from "../WebPages/Home";
-import {
-  AboutUsContent,
-  FeaturesContent,
-  SectionTitle,
-  ServicesContent
-} from "../WebPages/ContentSections";
-import Footer from "../WebPages/Footer";
+import TopbarCustomer from "../../components/TopbarCustomer";
+
+import Footer from "../../components/Footer";
 import { FontAwesomeIcon, faArrowUp } from "../../assets/js/icons";
 import { Outlet } from "react-router-dom";
 

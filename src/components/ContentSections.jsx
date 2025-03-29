@@ -9,10 +9,16 @@ import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
 import Container from "@mui/material/Container";
 import Divider from "@mui/material/Divider";
-import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faReceipt,
+  faTags,
+  faTowerCell,
+  faWifi
+} from "@fortawesome/free-solid-svg-icons";
 
 const tiers = [
   {
@@ -185,15 +191,18 @@ export const ServicesContent = ({ className }) => {
             >
               <div className="service-item item-cyan position-relative">
                 <div className="icon">
-                  <i className="bi bi-activity"></i>
+                  <FontAwesomeIcon
+                    style={{ fontSize: "28px", color: "#000" }} // Adjust size as needed
+                    icon={faTags}
+                  />
                 </div>
                 <a href="service-details.html" className="stretched-link">
-                  <h3>Nesciunt Mete</h3>
+                  <h3>Internet Plans and Packages</h3>
                 </a>
                 <p>
-                  Provident nihil minus qui consequatur non omnis maiores. Eos
-                  accusantium minus dolores iure perferendis tempore et
-                  consequatur.
+                  Various broadband and mobile data plans with different speeds,
+                  data limits, and pricing. Options include prepaid, postpaid,
+                  fiber, DSL.
                 </p>
               </div>
             </div>
@@ -205,14 +214,17 @@ export const ServicesContent = ({ className }) => {
             >
               <div className="service-item item-orange position-relative">
                 <div className="icon">
-                  <i className="bi bi-broadcast"></i>
+                  <FontAwesomeIcon
+                    style={{ fontSize: "28px", color: "#000" }} // Adjust size as needed
+                    icon={faTowerCell}
+                  />
                 </div>
                 <a href="service-details.html" className="stretched-link">
-                  <h3>Eosle Commodi</h3>
+                  <h3>Network Coverage and Availability</h3>
                 </a>
                 <p>
-                  Ut autem aut autem non a. Sint sint sit facilis nam iusto
-                  sint. Libero corrupti neque eum hic non ut nesciunt dolorem.
+                  Information on service availability in specific regions. Maps
+                  or tools to check 4G, 5G, or fiber-optic network coverage.
                 </p>
               </div>
             </div>
@@ -224,14 +236,17 @@ export const ServicesContent = ({ className }) => {
             >
               <div className="service-item item-teal position-relative">
                 <div className="icon">
-                  <i className="bi bi-easel"></i>
+                  <FontAwesomeIcon
+                    style={{ fontSize: "28px", color: "#000" }} // Adjust size as needed
+                    icon={faWifi}
+                  />
                 </div>
                 <a href="service-details.html" className="stretched-link">
-                  <h3>Ledo Markt</h3>
+                  <h3>Wi-Fi and Router Services</h3>
                 </a>
                 <p>
-                  Ut excepturi voluptatem nisi sed. Quidem fuga consequatur.
-                  Minus ea aut. Vel qui id voluptas adipisci eos earum corrupti.
+                  Rental or purchase of routers and modems. Installation and
+                  configuration support for home networks.
                 </p>
               </div>
             </div>
@@ -243,14 +258,17 @@ export const ServicesContent = ({ className }) => {
             >
               <div className="service-item item-red position-relative">
                 <div className="icon">
-                  <i className="bi bi-bounding-box-circles"></i>
+                  <FontAwesomeIcon
+                    style={{ fontSize: "28px", color: "#000" }} // Adjust size as needed
+                    icon={faReceipt}
+                  />
                 </div>
                 <a href="service-details.html" className="stretched-link">
-                  <h3>Asperiores Commodit</h3>
+                  <h3>Billing & Payment Services</h3>
                 </a>
                 <p>
-                  Non et temporibus minus omnis sed dolor esse consequatur.
-                  Cupiditate sed error ea fuga sit provident adipisci neque.
+                  Online bill payments and auto-renewal options. Flexible
+                  payment methods (credit card, PayPal, bank transfer, etc.).
                 </p>
                 <a href="service-details.html" className="stretched-link"></a>
               </div>
@@ -282,41 +300,59 @@ export const AboutUsContent = ({ className }) => {
               className="col-lg-6 content mt-3 m-lg-5 animate__delay-2s"
               data-aos="fade-up"
             >
-              <h3>
-                Voluptatem dignissimos provident quasi corporis voluptates sit
-                assumenda.
-              </h3>
+              <h3>About Us - InfinityNet</h3>
               <p className="fst-italic">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                At InfinityNet, we believe that fast, reliable, and affordable
+                internet should be accessible to everyone. We are committed to
+                providing seamless connectivity with flexible internet plans
+                that cater to the diverse needs of our customers. Whether you
+                need high-speed internet for work, entertainment, or gaming, we
+                have the perfect plan for you.
               </p>
               <ul>
                 <li>
                   <i className="bi bi-check2-all"></i>{" "}
                   <span>
-                    Ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    Who We Are InfinityNet is built on a foundation of
+                    innovation and customer satisfaction. We strive to bridge
+                    the digital divide by offering high-speed, secure, and
+                    stable internet to homes, businesses, and enterprises.
+                    Whether you need internet for remote work, streaming,
+                    gaming, or smart home devices, we ensure uninterrupted
+                    access to the digital world.
                   </span>
                 </li>
                 <li>
                   <i className="bi bi-check2-all"></i>{" "}
                   <span>
-                    Duis aute irure dolor in reprehenderit in voluptate velit.
+                    What We Offer Reliable High-Speed Internet – Enjoy
+                    lightning-fast browsing, streaming, and gaming with our
+                    advanced fiber-optic and wireless network solutions.
+                    Flexible Internet Plans – Choose from a range of affordable
+                    plans customized to suit individual users, families, and
+                    businesses.
                   </span>
                 </li>
                 <li>
                   <i className="bi bi-check2-all"></i>{" "}
                   <span>
-                    Ullamco laboris nisi ut aliquip ex ea commodo consequat.
-                    Duis aute irure dolor in reprehenderit in voluptate trideta
-                    storacalaperda mastiro dolore eu fugiat nulla pariatur.
+                    Advanced Security – Our network infrastructure is built with
+                    the latest security protocols to protect your data and
+                    privacy. 24/7 Customer Support – Our dedicated support team
+                    is always available to assist you with any connectivity
+                    issues or inquiries.
                   </span>
                 </li>
               </ul>
               <p>
-                Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis
-                aute irure dolor in reprehenderit in voluptate velit esse cillum
-                dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-                cupidatat non proident
+                Our Mission To empower communities and businesses with
+                cutting-edge internet solutions that enhance digital
+                experiences, drive productivity, and unlock new opportunities in
+                the ever-evolving digital landscape. Our Vision To become a
+                trusted leader in the internet service industry, bringing
+                next-generation connectivity solutions to every home and
+                business, ensuring that no one is left behind in the digital
+                revolution.
               </p>
             </div>
           </div>
@@ -354,31 +390,35 @@ export const FeaturesContent = ({ className }) => {
               data-aos="fade-up"
               data-aos-delay="100"
             >
-              <h3>
-                Voluptatem dignissimos provident quasi corporis voluptates sit
-                assumenda.
-              </h3>
+              <h3>Customer Support</h3>
               <p className="fst-italic">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Redefines user assistance by offering a seamless, AI-driven, and
+                omnichannel support experience. Leveraging 24/7 AI chatbots for
+                instant troubleshooting, predictive analytics to preemptively
+                resolve issues, and a team of specialized human agents for
+                complex cases, InfinityNet ensures rapid response times and
+                minimal downtime. Customers can access support via multiple
+                touchpoints—including live chat, voice calls, video assistance,
+                and in-app messaging—while an integrated ticketing system tracks
+                and escalates issues in real time.
               </p>
               <ul>
                 <li>
                   <i className="bi bi-check"></i>
                   <span>
-                    {" "}
-                    Ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    Personalized service tiers, from basic self-help guides to
+                    premium dedicated account managers, cater to diverse needs,
+                    ensuring every user receives tailored, efficient, and
+                    proactive support. This approach not only enhances
+                    satisfaction but also transforms customer service into a
+                    dynamic, value-added feature of InfinityNet’s offerings.{" "}
                   </span>
                 </li>
                 <li>
-                  <i className="bi bi-check"></i>{" "}
-                  <span>
-                    Duis aute irure dolor in reprehenderit in voluptate velit.
-                  </span>
+                  <i className="bi bi-check"></i> <span></span>
                 </li>
                 <li>
-                  <i className="bi bi-check"></i>{" "}
-                  <span>Ullam est qui quos consequatur eos accusamus.</span>
+                  <i className="bi bi-check"></i> <span></span>
                 </li>
               </ul>
             </div>
@@ -397,17 +437,27 @@ export const FeaturesContent = ({ className }) => {
               data-aos="fade-up"
               data-aos-delay="200"
             >
-              <h3>Corporis temporibus maiores provident</h3>
+              <h3>Reasonable Pricing</h3>
               <p className="fst-italic">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Ensures affordability without compromising quality by offering
+                transparent, flexible, and value-driven internet plans. Unlike
+                traditional ISPs with rigid pricing tiers, InfinityNet adopts a
+                dynamic model where customers pay based on actual usage, with
+                scalable options ranging from budget-friendly basic speeds to
+                premium high-performance bandwidth.
               </p>
               <p>
-                Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis
-                aute irure dolor in reprehenderit in voluptate velit esse cillum
-                dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-                cupidatat non proident, sunt in culpa qui officia deserunt
-                mollit anim id est laborum
+                Introductory discounts, no hidden fees, and customizable bundles
+                (such as pay-as-you-go or family-sharing plans) cater to diverse
+                budgets, while loyalty rewards and referral incentives further
+                enhance cost efficiency. By leveraging smart network
+                optimization and infrastructure efficiencies, InfinityNet
+                delivers high-speed connectivity at competitive rates, making
+                reliable internet access accessible to all—whether for casual
+                browsing, remote work, or data-intensive applications. This
+                customer-centric approach prioritizes fairness, ensuring users
+                get the best possible service at a price that aligns with their
+                needs.
               </p>
             </div>
           </div>
@@ -424,33 +474,38 @@ export const FeaturesContent = ({ className }) => {
               />
             </div>
             <div className="col-md-7" data-aos="fade-up ">
-              <h3>
-                Sunt consequatur ad ut est nulla consectetur reiciendis animi
-                voluptas
-              </h3>
-              <p>
-                Cupiditate placeat cupiditate placeat est ipsam culpa. Delectus
-                quia minima quod. Sunt saepe odit aut quia voluptatem hic
-                voluptas dolor doloremque.
-              </p>
+              <h3>Connectivity Restored – Enjoy Seamless Internet Again!</h3>
+              <p></p>
               <ul>
                 <li>
                   <i className="bi bi-check"></i>{" "}
                   <span>
-                    Ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    We are happy to inform you that the recent connectivity
+                    issue has been successfully resolved. Our technical team
+                    worked swiftly to identify and fix the problem, ensuring
+                    that your internet experience remains fast, stable, and
+                    uninterrupted.
                   </span>
                 </li>
                 <li>
                   <i className="bi bi-check"></i>
                   <span>
-                    {" "}
-                    Duis aute irure dolor in reprehenderit in voluptate velit.
+                    We sincerely appreciate your patience and cooperation during
+                    this time. If you are still facing any issues, <br />
+                    we recommend:
+                    <br />✔ Restarting your router to refresh the connection.
+                    <br /> ✔ Checking your network settings for any local
+                    disruptions.
+                    <br /> ✔ Reaching out to our 24/7 support team for further
+                    assistance.
                   </span>
                 </li>
                 <li>
                   <i className="bi bi-check"></i>{" "}
                   <span>
-                    Facilis ut et voluptatem aperiam. Autem soluta ad fugiat
+                    At InfinityNet, your seamless online experience is our top
+                    priority. Thank you for trusting us, and enjoy your
+                    ultra-fast, reliable connectivity once again!
                   </span>
                   .
                 </li>
@@ -466,20 +521,23 @@ export const FeaturesContent = ({ className }) => {
               <img src="/images/SpeedTest.svg" className="img-fluid" alt="" />
             </div>
             <div className="col-md-7 order-2 order-md-1 " data-aos="fade-up ">
-              <h3>
-                Quas et necessitatibus eaque impedit ipsum animi consequatur
-                incidunt in
-              </h3>
+              <h3>High Speed</h3>
               <p className="fst-italic">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Is a revolutionary approach where internet speeds are
+                dynamically allocated based on real-time user demand and
+                application requirements. Instead of fixed bandwidth plans,
+                customers can instantly scale their connection speeds—from 100
+                Mbps for basic browsing to 1 Gbps+ for 4K streaming, gaming, or
+                large file downloads—through an intuitive app or web portal.
               </p>
               <p>
-                Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis
-                aute irure dolor in reprehenderit in voluptate velit esse cillum
-                dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-                cupidatat non proident, sunt in culpa qui officia deserunt
-                mollit anim id est laborum
+                Powered by AI-driven network optimization and cloud-based load
+                balancing, InfinityNet ensures seamless performance during peak
+                hours while offering flexible, pay-as-you-boost pricing. This
+                model prioritizes efficiency, allowing users to pay only for the
+                speed they need, when they need it, making high-performance
+                internet more accessible and adaptable than traditional static
+                plans.
               </p>
             </div>
           </div>
@@ -564,9 +622,20 @@ export const Pricing = () => {
                     width: "100%" // Ensures full width usage
                   }}
                 >
-                  <Typography component="h3" variant="h6">
+                  <Typography
+                    component="h3"
+                    variant="h6"
+                    sx={{
+                      color:
+                        tier.title === "Standard Plan" ||
+                        tier.title === "Ultra Plan"
+                          ? "white"
+                          : "inherit"
+                    }}
+                  >
                     {tier.title}
                   </Typography>
+
                   {(tier.title === "Standard Plan" ||
                     tier.title === "Ultra Plan") && (
                     <Chip
@@ -579,10 +648,31 @@ export const Pricing = () => {
                     />
                   )}
                 </Box>
-                <Typography component="h3" variant="h3" mt="10px">
+                <Typography
+                  component="h3"
+                  variant="h3"
+                  mt="10px"
+                  sx={{
+                    color:
+                      tier.title === "Standard Plan" ||
+                      tier.title === "Ultra Plan"
+                        ? "white"
+                        : "inherit"
+                  }}
+                >
                   {tier.price}
                 </Typography>
-                <Typography component="h3" variant="h6">
+                <Typography
+                  component="h3"
+                  variant="h6"
+                  sx={{
+                    color:
+                      tier.title === "Standard Plan" ||
+                      tier.title === "Ultra Plan"
+                        ? "white"
+                        : "inherit"
+                  }}
+                >
                   per month
                 </Typography>
                 <Divider sx={{ my: 2, opacity: 0.8, borderColor: "divider" }} />

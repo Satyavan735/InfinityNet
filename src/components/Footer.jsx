@@ -9,7 +9,7 @@ import {
   faLinkedin,
   FontAwesomeIcon,
   faChevronRight
-} from "../../assets/js/icons";
+} from "../assets/js/icons";
 
 const Footer = () => {
   return (
@@ -33,18 +33,18 @@ const Footer = () => {
               <div className="footer-contact pt-3">
                 <p>
                   <FontAwesomeIcon icon={faAddressBook} />
-                  &nbsp; A108 Adam Street
+                  &nbsp; 133, Peshwa, 2nd Floor, Sinhgad Rd,
                 </p>
-                <p>New York, NY 535022</p>
+                <p>Near Chaitanya Hospital, Pune, Maharashtra 411030</p>
                 <p className="mt-3">
                   <FontAwesomeIcon icon={faPhone} />
                   &nbsp;
-                  <strong>Phone:</strong> <span>+1 5589 55488 55</span>
+                  <strong>Phone:</strong> <span>+918983561502</span>
                 </p>
                 <p>
                   <FontAwesomeIcon icon={faEnvelope} />
                   &nbsp;
-                  <strong>Email:</strong> <span>info@example.com</span>
+                  <strong>Email:</strong> <span>infinitynet@gmail.com</span>
                 </p>
               </div>
             </div>
@@ -82,7 +82,7 @@ const Footer = () => {
                     icon={faChevronRight}
                   />
                   &nbsp;&nbsp;
-                  <a href="#">Terms of service</a>
+                  <a href="#">Pricing</a>
                 </li>
               </ul>
             </div>
@@ -96,7 +96,7 @@ const Footer = () => {
                     icon={faChevronRight}
                   />
                   &nbsp;&nbsp;
-                  <a href="#">Web Design</a>
+                  <a href="#">Internet Plans and Packages</a>
                 </li>
                 <li>
                   <FontAwesomeIcon
@@ -104,7 +104,7 @@ const Footer = () => {
                     icon={faChevronRight}
                   />
                   &nbsp;&nbsp;
-                  <a href="#">Web Development</a>
+                  <a href="#">Network Coverage and Availability</a>
                 </li>
                 <li>
                   <FontAwesomeIcon
@@ -112,7 +112,7 @@ const Footer = () => {
                     icon={faChevronRight}
                   />
                   &nbsp;&nbsp;
-                  <a href="#">Product Management</a>
+                  <a href="#">Wi-Fi and Router Services</a>
                 </li>
                 <li>
                   <FontAwesomeIcon
@@ -120,17 +120,14 @@ const Footer = () => {
                     icon={faChevronRight}
                   />
                   &nbsp;&nbsp;
-                  <a href="#">Marketing</a>
+                  <a href="#">Billing & Payment Services</a>
                 </li>
               </ul>
             </div>
 
             <div className="col-lg-4 col-md-12">
               <h4>Follow Us</h4>
-              <p>
-                Cras fermentum odio eu feugiat lide par naso tierra videa magna
-                derita valies
-              </p>
+              <p>You can follow us on for more updates</p>
               <div className="social-links d-flex">
                 <a href="">
                   <FontAwesomeIcon

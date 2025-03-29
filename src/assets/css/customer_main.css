@@ -690,7 +690,17 @@ h6 {
     transform: rotate(360deg);
   }
 }
+.upload-profile-button {
+  background-color: rgb(104, 164, 196);
+  color: #fff;
+  text-transform: capitalize;
+}
 
+.upload-profile-button:hover {
+  background-color: #021123;
+  border-color: #021123;
+  color: white; /* Change text color to white on hover */
+}
 /*--------------------------------------------------------------
   # Scroll Top Button
   --------------------------------------------------------------*/
