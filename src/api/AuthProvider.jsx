@@ -82,7 +82,7 @@ export const AuthProvider = ({ children }) => {
       const response = await axios.post(
         `${API_BASE_URL}/auth/logout`,
         {},
-        { headers: getAuthHeaders() }
+        { headers: getAuthHeaders("application/json") }
       );
       if (response.data.message === "Logged out successfully") {
         console.log("Logout success");

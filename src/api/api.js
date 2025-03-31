@@ -4,9 +4,9 @@ import axios from "axios";
 
 const API_BASE_URL = "http://localhost:8080"; 
 //Function to set token in headers
-export const getAuthHeaders=()=>{
+export const getAuthHeaders=(content_type)=>{
   const token=localStorage.getItem("token");
-  return token ?{Authorization:`Bearer ${token}`,"Content-Type": "application/json"}:{"Content-Type": "application/json"};
+  return token ?{Authorization:`Bearer ${token}`,"Content-Type": `${content_type}`}:{"Content-Type": "application/json"};
 };
 
 //register API
@@ -24,27 +24,29 @@ export const registerUser = async (userData) => {
 
 //register/update Customer_profile_Details
 export const updateCustomerDetails=async(formData,user_id)=>{
-  console.log(formData);
-  console.log(user_id);
-  // try {
-  //   const response = await axios.post(`${API_BASE_URL}/api/customer/${user_id}/upload`, formData, {
-  //     headers: { "Content-Type": "multipart/form-data" },
-  //   });
-  //   return response.data;
+  
+  try {
+    const response = await axios.post(`${API_BASE_URL}/api/customer/${user_id}/upload`, formData, {
+      headers:getAuthHeaders("multipart/form-data"),
+    });
+    return response.data;
     
-  // } catch (error) {
-  //   throw new Error(error.response?.data?.message||"An error occurred during profile update.");
-  // }
+  } catch (error) {
+    console.error("Profile Update Error:", error.response?.data || error.message);
+    throw new Error(error.response?.data?.message||"An error occurred during profile update.");
+  }
 }
 
 
 //Fetach Profiles
-const fetchCustomerProfile = async (id) => {
+export const fetchCustomerProfile = async (id) => {
   try {
-    const response = await axios.get(`/api/customer/${id}/profile`);
-    console.log("Customer Profile:", response.data);
+    const response = await axios.get(`${API_BASE_URL}/api/customer/${id}/profile`,{headers:getAuthHeaders("application/json")});
+  
+    return response.data;
   } catch (error) {
     console.error("Error fetching profile", error);
+    return "Failed to fetch profile";
   }
 };
 //Fetach All Customer

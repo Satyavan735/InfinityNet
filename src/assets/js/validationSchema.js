@@ -1,5 +1,5 @@
 import * as yup from "yup";
-export const validationSchema = yup.object({
+export const profilevalidationSchema = yup.object({
   name: yup.string("Enter your name").required("Name is required"),
   email: yup
     .string("Enter your email")
@@ -8,20 +8,22 @@ export const validationSchema = yup.object({
   password: yup
     .string("Enter your password")
     .min(8, "Password should be of minimum 8 characters length"),
-
   profileimage: yup
     .mixed()
-    .required("Profile image is required")
+    .nullable() // Allows null values initially
     .test("fileSize", "File size should be less than 2MB", value => {
-      return value && value.size <= 2 * 1024 * 1024; // 2MB limit
+      if (!value || typeof value === "string") return true; // Ignore validation if no file is selected
+      return value.size <= 2 * 1024 * 1024; // Validate only if a file is chosen
     })
     .test("fileType", "Only JPG, PNG, and JPEG formats are allowed", value => {
-      return (
-        value && ["image/jpeg", "image/png", "image/jpg"].includes(value.type)
-      );
+      if (!value || typeof value === "string") return true; // Ignore validation if no file is selected
+      return ["image/jpeg", "image/png", "image/jpg"].includes(value.type);
     }),
-  confirmpassword: yup
-    .string("Confirm your password")
-    .oneOf([yup.ref("password"), null], "Passwords must match")
-    .required("Confirm Password is required")
+  phone: yup
+    .string("Enter your phone number")
+    .matches(/^\d{10}$/, "Phone number must be exactly 10 digits"),
+
+  alternate_number: yup
+    .string("Enter your alternate phone number")
+    .matches(/^\d{10}$/, "Alternate phone number must be exactly 10 digits")
 });
