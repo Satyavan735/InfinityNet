@@ -20,128 +20,128 @@ import {
   faWifi
 } from "@fortawesome/free-solid-svg-icons";
 
-const tiers = [
-  {
-    title: "Basic Plan",
-    price: "₹499/month",
-    description: [
-      "🚀 Speed: 50 Mbps",
-      "🌐 Bandwidth: 100 GB",
-      "🔗 Protocol: IPv4 / IPv6",
-      "📡 Data Transfer Speed: 50 Mbps (Download) / 10 Mbps (Upload)",
-      "📶 Type of Connectivity: Broadband",
-      "🔌 Connection Type: Fiber / DSL",
-      "🔧 Wire Type: Copper",
-      "📡 Wire Code: CAT5",
-      "🔑 Security Deposit: ₹500 (Refundable)",
-      "📆 Contract: No contract, cancel anytime",
-      "🎁 Extras: 24/7 Customer Support"
-    ],
-    buttonText: "Choose Basic",
-    buttonVariant: "outlined",
-    buttonColor: "primary"
-  },
-  {
-    title: "Standard Plan",
-    price: "₹899/month",
-    description: [
-      "🚀 Speed: 100 Mbps",
-      "🌐 Bandwidth: 250 GB",
-      "🔗 Protocol: IPv4 / IPv6",
-      "📡 Data Transfer Speed: 100 Mbps (Download) / 30 Mbps (Upload)",
-      "📶 Type of Connectivity: Fiber Broadband",
-      "🔌 Connection Type: Fiber / Cable",
-      "🔧 Wire Type: Fiber Optic",
-      "📡 Wire Code: CAT6",
-      "🔑 Security Deposit: ₹1,000 (Refundable)",
-      "📆 Contract: 6-month minimum",
-      "🎁 Extras: Free Router, Parental Control, 24/7 Support"
-    ],
-    buttonText: "Choose Standard",
-    buttonVariant: "contained",
-    buttonColor: "secondary"
-  },
-  {
-    title: "Premium Plan",
-    price: "₹1,499/month",
-    description: [
-      "🚀 Speed: 200 Mbps",
-      "🌐 Bandwidth: Unlimited",
-      "🔗 Protocol: IPv4 / IPv6",
-      "📡 Data Transfer Speed: 200 Mbps (Download) / 75 Mbps (Upload)",
-      "📶 Type of Connectivity: High-Speed Fiber",
-      "🔌 Connection Type: Fiber",
-      "🔧 Wire Type: Fiber Optic",
-      "📡 Wire Code: CAT6a",
-      "🔑 Security Deposit: ₹2,000 (Refundable)",
-      "📆 Contract: 12-month minimum",
-      "🎁 Extras: Free Router, Static IP, Dedicated Support"
-    ],
-    buttonText: "Choose Premium",
-    buttonVariant: "contained",
-    buttonColor: "secondary"
-  },
-  {
-    title: "Business Plan",
-    price: "₹2,499/month",
-    description: [
-      "🚀 Speed: 500 Mbps",
-      "🌐 Bandwidth: Unlimited",
-      "🔗 Protocol: IPv6 / Static IP",
-      "📡 Data Transfer Speed: 500 Mbps (Download) / 150 Mbps (Upload)",
-      "📶 Type of Connectivity: Business-Grade Fiber",
-      "🔌 Connection Type: Fiber",
-      "🔧 Wire Type: Fiber Optic",
-      "📡 Wire Code: CAT7",
-      "🔑 Security Deposit: ₹3,000 (Refundable)",
-      "📆 Contract: 12-month minimum",
-      "🎁 Extras: Dedicated Support, Business-Grade Router, No Throttling"
-    ],
-    buttonText: "Choose Business",
-    buttonVariant: "contained",
-    buttonColor: "primary"
-  },
-  {
-    title: "Ultra Plan",
-    price: "₹3,999/month",
-    description: [
-      "🚀 Speed: 750 Mbps",
-      "🌐 Bandwidth: Unlimited",
-      "🔗 Protocol: IPv6 / Static IP",
-      "📡 Data Transfer Speed: 750 Mbps (Download) / 250 Mbps (Upload)",
-      "📶 Type of Connectivity: Enterprise Fiber",
-      "🔌 Connection Type: Dedicated Leased Line",
-      "🔧 Wire Type: Fiber Optic",
-      "📡 Wire Code: CAT7a",
-      "🔑 Security Deposit: ₹5,000 (Refundable)",
-      "📆 Contract: 12-month minimum",
-      "🎁 Extras: Dedicated Support, Business-Grade Router, VPN Support"
-    ],
-    buttonText: "Choose Ultra",
-    buttonVariant: "contained",
-    buttonColor: "secondary"
-  },
-  {
-    title: "Gigabit Plan",
-    price: "₹5,999/month",
-    description: [
-      "🚀 Speed: 1 Gbps",
-      "🌐 Bandwidth: Unlimited",
-      "🔗 Protocol: IPv6 / Static IP",
-      "📡 Data Transfer Speed: 1 Gbps (Download) / 500 Mbps (Upload)",
-      "📶 Type of Connectivity: Corporate-Grade Fiber",
-      "🔌 Connection Type: Dedicated Leased Line",
-      "🔧 Wire Type: Fiber Optic",
-      "📡 Wire Code: CAT8",
-      "🔑 Security Deposit: ₹10,000 (Refundable)",
-      "📆 Contract: 24-month minimum",
-      "🎁 Extras: Dedicated Support, Enterprise Router, DDoS Protection"
-    ],
-    buttonText: "Choose Gigabit",
-    buttonVariant: "contained",
-    buttonColor: "primary"
-  }
-];
+// const tiers = [
+//   {
+//     title: "Basic Plan",
+//     price: "₹499/month",
+//     description: [
+//       "🚀 Speed: 50 Mbps",
+//       "🌐 Bandwidth: 100 GB",
+//       "🔗 Protocol: IPv4 / IPv6",
+//       "📡 Data Transfer Speed: 50 Mbps (Download) / 10 Mbps (Upload)",
+//       "📶 Type of Connectivity: Broadband",
+//       "🔌 Connection Type: Fiber / DSL",
+//       "🔧 Wire Type: Copper",
+//       "📡 Wire Code: CAT5",
+//       "🔑 Security Deposit: ₹500 (Refundable)",
+//       "📆 Contract: No contract, cancel anytime",
+//       "🎁 Extras: 24/7 Customer Support"
+//     ],
+//     buttonText: "Choose Basic",
+//     buttonVariant: "outlined",
+//     buttonColor: "primary"
+//   },
+//   {
+//     title: "Standard Plan",
+//     price: "₹899/month",
+//     description: [
+//       "🚀 Speed: 100 Mbps",
+//       "🌐 Bandwidth: 250 GB",
+//       "🔗 Protocol: IPv4 / IPv6",
+//       "📡 Data Transfer Speed: 100 Mbps (Download) / 30 Mbps (Upload)",
+//       "📶 Type of Connectivity: Fiber Broadband",
+//       "🔌 Connection Type: Fiber / Cable",
+//       "🔧 Wire Type: Fiber Optic",
+//       "📡 Wire Code: CAT6",
+//       "🔑 Security Deposit: ₹1,000 (Refundable)",
+//       "📆 Contract: 6-month minimum",
+//       "🎁 Extras: Free Router, Parental Control, 24/7 Support"
+//     ],
+//     buttonText: "Choose Standard",
+//     buttonVariant: "contained",
+//     buttonColor: "secondary"
+//   },
+//   {
+//     title: "Premium Plan",
+//     price: "₹1,499/month",
+//     description: [
+//       "🚀 Speed: 200 Mbps",
+//       "🌐 Bandwidth: Unlimited",
+//       "🔗 Protocol: IPv4 / IPv6",
+//       "📡 Data Transfer Speed: 200 Mbps (Download) / 75 Mbps (Upload)",
+//       "📶 Type of Connectivity: High-Speed Fiber",
+//       "🔌 Connection Type: Fiber",
+//       "🔧 Wire Type: Fiber Optic",
+//       "📡 Wire Code: CAT6a",
+//       "🔑 Security Deposit: ₹2,000 (Refundable)",
+//       "📆 Contract: 12-month minimum",
+//       "🎁 Extras: Free Router, Static IP, Dedicated Support"
+//     ],
+//     buttonText: "Choose Premium",
+//     buttonVariant: "contained",
+//     buttonColor: "secondary"
+//   },
+//   {
+//     title: "Business Plan",
+//     price: "₹2,499/month",
+//     description: [
+//       "🚀 Speed: 500 Mbps",
+//       "🌐 Bandwidth: Unlimited",
+//       "🔗 Protocol: IPv6 / Static IP",
+//       "📡 Data Transfer Speed: 500 Mbps (Download) / 150 Mbps (Upload)",
+//       "📶 Type of Connectivity: Business-Grade Fiber",
+//       "🔌 Connection Type: Fiber",
+//       "🔧 Wire Type: Fiber Optic",
+//       "📡 Wire Code: CAT7",
+//       "🔑 Security Deposit: ₹3,000 (Refundable)",
+//       "📆 Contract: 12-month minimum",
+//       "🎁 Extras: Dedicated Support, Business-Grade Router, No Throttling"
+//     ],
+//     buttonText: "Choose Business",
+//     buttonVariant: "contained",
+//     buttonColor: "primary"
+//   },
+//   {
+//     title: "Ultra Plan",
+//     price: "₹3,999/month",
+//     description: [
+//       "🚀 Speed: 750 Mbps",
+//       "🌐 Bandwidth: Unlimited",
+//       "🔗 Protocol: IPv6 / Static IP",
+//       "📡 Data Transfer Speed: 750 Mbps (Download) / 250 Mbps (Upload)",
+//       "📶 Type of Connectivity: Enterprise Fiber",
+//       "🔌 Connection Type: Dedicated Leased Line",
+//       "🔧 Wire Type: Fiber Optic",
+//       "📡 Wire Code: CAT7a",
+//       "🔑 Security Deposit: ₹5,000 (Refundable)",
+//       "📆 Contract: 12-month minimum",
+//       "🎁 Extras: Dedicated Support, Business-Grade Router, VPN Support"
+//     ],
+//     buttonText: "Choose Ultra",
+//     buttonVariant: "contained",
+//     buttonColor: "secondary"
+//   },
+//   {
+//     title: "Gigabit Plan",
+//     price: "₹5,999/month",
+//     description: [
+//       "🚀 Speed: 1 Gbps",
+//       "🌐 Bandwidth: Unlimited",
+//       "🔗 Protocol: IPv6 / Static IP",
+//       "📡 Data Transfer Speed: 1 Gbps (Download) / 500 Mbps (Upload)",
+//       "📶 Type of Connectivity: Corporate-Grade Fiber",
+//       "🔌 Connection Type: Dedicated Leased Line",
+//       "🔧 Wire Type: Fiber Optic",
+//       "📡 Wire Code: CAT8",
+//       "🔑 Security Deposit: ₹10,000 (Refundable)",
+//       "📆 Contract: 24-month minimum",
+//       "🎁 Extras: Dedicated Support, Enterprise Router, DDoS Protection"
+//     ],
+//     buttonText: "Choose Gigabit",
+//     buttonVariant: "contained",
+//     buttonColor: "primary"
+//   }
+// ];
 
 export const PageTitle = ({ title, desc }) => {
   return (
@@ -547,7 +547,54 @@ export const FeaturesContent = ({ className }) => {
   );
 };
 
-export const Pricing = () => {
+export const Pricing = ({ packages }) => {
+  // Function to get button properties based on title
+  const getButtonProperties = (title) => {
+    switch (title) {
+      case "Basic Plan":
+        return {
+          buttonText: "Choose Basic",
+          buttonVariant: "outlined",
+          buttonColor: "primary"
+        };
+      case "Standard Plan":
+        return {
+          buttonText: "Choose Standard",
+          buttonVariant: "outlined", // Special styling for Standard
+          isSpecial: true // Flag for special styling
+        };
+      case "Premium Plan":
+        return {
+          buttonText: "Choose Premium",
+          buttonVariant: "contained",
+          buttonColor: "secondary"
+        };
+      case "Business Plan":
+        return {
+          buttonText: "Choose Business",
+          buttonVariant: "contained",
+          buttonColor: "primary"
+        };
+      case "Ultra Plan":
+        return {
+          buttonText: "Choose Ultra",
+          buttonVariant: "outlined", // Special styling for Ultra
+          isSpecial: true // Flag for special styling
+        };
+      case "Gigabit Plan":
+        return {
+          buttonText: "Choose Gigabit",
+          buttonVariant: "contained",
+          buttonColor: "primary"
+        };
+      default:
+        return {
+          buttonText: "Choose Plan",
+          buttonVariant: "contained",
+          buttonColor: "primary"
+        };
+    }
+  };
   return (
     <>
       <Container
@@ -595,33 +642,76 @@ export const Pricing = () => {
             width: "100%"
           }}
         >
-          {tiers.map((tier) => (
-            <Card
-              key={tier.title}
-              sx={{
-                p: 2,
-                flexGrow: 1,
-                display: "flex",
-                flexDirection: "column",
-                gap: 2,
-                ...((tier.title === "Standard Plan" ||
-                  tier.title === "Ultra Plan") && {
-                  background:
-                    "radial-gradient(circle at 50% 0%, hsl(220, 20%, 35%), hsl(220, 30%, 6%))",
-                  boxShadow: "0 8px 12px hsla(220, 20%, 42%, 0.2)",
-                  color: "white"
-                })
-              }}
-            >
-              <CardContent>
-                <Box
-                  sx={{
-                    display: "flex",
-                    justifyContent: "space-between", // Ensures proper spacing
-                    alignItems: "center", // Keeps them aligned on the same line
-                    width: "100%" // Ensures full width usage
-                  }}
-                >
+          {packages.map((tier) => {
+            const buttonProps = getButtonProperties(tier.title);
+            const isSpecial = buttonProps.isSpecial || false;
+            return (
+              <Card
+                key={tier.title}
+                sx={{
+                  p: 2,
+                  flexGrow: 1,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 2,
+                  ...((tier.title === "Standard Plan" ||
+                    tier.title === "Ultra Plan") && {
+                    background:
+                      "radial-gradient(circle at 50% 0%, hsl(220, 20%, 35%), hsl(220, 30%, 6%))",
+                    boxShadow: "0 8px 12px hsla(220, 20%, 42%, 0.2)",
+                    color: "white"
+                  })
+                }}
+              >
+                <CardContent>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-between", // Ensures proper spacing
+                      alignItems: "center", // Keeps them aligned on the same line
+                      width: "100%" // Ensures full width usage
+                    }}
+                  >
+                    <Typography
+                      component="h3"
+                      variant="h6"
+                      sx={{
+                        color:
+                          tier.title === "Standard Plan" ||
+                          tier.title === "Ultra Plan"
+                            ? "white"
+                            : "inherit"
+                      }}
+                    >
+                      {tier.title}
+                    </Typography>
+
+                    {(tier.title === "Standard Plan" ||
+                      tier.title === "Ultra Plan") && (
+                      <Chip
+                        icon={<AutoAwesomeIcon />}
+                        label="Recommended"
+                        sx={{
+                          backgroundColor: "#FFD700",
+                          color: "black"
+                        }}
+                      />
+                    )}
+                  </Box>
+                  <Typography
+                    component="h3"
+                    variant="h3"
+                    mt="10px"
+                    sx={{
+                      color:
+                        tier.title === "Standard Plan" ||
+                        tier.title === "Ultra Plan"
+                          ? "white"
+                          : "inherit"
+                    }}
+                  >
+                    {tier.price}
+                  </Typography>
                   <Typography
                     component="h3"
                     variant="h6"
@@ -633,131 +723,83 @@ export const Pricing = () => {
                           : "inherit"
                     }}
                   >
-                    {tier.title}
+                    per month
                   </Typography>
+                  <Divider
+                    sx={{ my: 2, opacity: 0.8, borderColor: "divider" }}
+                  />
 
-                  {(tier.title === "Standard Plan" ||
-                    tier.title === "Ultra Plan") && (
-                    <Chip
-                      icon={<AutoAwesomeIcon />}
-                      label="Recommended"
+                  {[
+                    "Speed",
+                    "Bandwidth",
+                    "Data Transfer Speed",
+                    "Connection Type",
+                    "Wire Type",
+                    "Wire Code",
+                    "Security Deposit"
+                  ].map((factor) => (
+                    <Box
+                      key={factor}
                       sx={{
-                        backgroundColor: "#FFD700",
-                        color: "black"
+                        py: 1,
+                        display: "flex",
+                        gap: 1.5,
+                        alignItems: "center"
                       }}
-                    />
-                  )}
-                </Box>
-                <Typography
-                  component="h3"
-                  variant="h3"
-                  mt="10px"
-                  sx={{
-                    color:
-                      tier.title === "Standard Plan" ||
-                      tier.title === "Ultra Plan"
-                        ? "white"
-                        : "inherit"
-                  }}
-                >
-                  {tier.price}
-                </Typography>
-                <Typography
-                  component="h3"
-                  variant="h6"
-                  sx={{
-                    color:
-                      tier.title === "Standard Plan" ||
-                      tier.title === "Ultra Plan"
-                        ? "white"
-                        : "inherit"
-                  }}
-                >
-                  per month
-                </Typography>
-                <Divider sx={{ my: 2, opacity: 0.8, borderColor: "divider" }} />
-
-                {[
-                  "Speed",
-                  "Bandwidth",
-                  "Data Transfer Speed",
-                  "Connection Type",
-                  "Wire Type",
-                  "Wire Code",
-                  "Security Deposit"
-                ].map((factor) => (
-                  <Box
-                    key={factor}
+                    >
+                      <CheckCircleRoundedIcon
+                        sx={{
+                          width: 20,
+                          color:
+                            tier.title === "Standard Plan" ||
+                            tier.title === "Ultra Plan"
+                              ? "primary.light"
+                              : "primary.main"
+                        }}
+                      />
+                      <Typography variant="subtitle2" component="span">
+                        {factor}:{" "}
+                        <strong>
+                          {tier.description
+                            .find((item) => item.includes(factor + ":"))
+                            ?.split(": ")[1] ?? "N/A"}
+                        </strong>
+                      </Typography>
+                    </Box>
+                  ))}
+                </CardContent>
+                <CardActions>
+                  <Button
+                    fullWidth
+                    variant={buttonProps.buttonVariant}
+                    color={buttonProps.buttonColor}
                     sx={{
-                      py: 1,
-                      display: "flex",
-                      gap: 1.5,
-                      alignItems: "center"
+                      textTransform: "uppercase",
+                      ...(isSpecial
+                        ? {
+                            backgroundColor: "transparent",
+                            border: "2px solid #68a4c4",
+                            color: "#68a4c4",
+                            "&:hover": {
+                              backgroundColor: "#68a4c4",
+                              color: "white"
+                            }
+                          }
+                        : {
+                            backgroundColor: "primary.main",
+                            color: "white",
+                            "&:hover": {
+                              backgroundColor: "#021123"
+                            }
+                          })
                     }}
                   >
-                    <CheckCircleRoundedIcon
-                      sx={{
-                        width: 20,
-                        color:
-                          tier.title === "Standard Plan" ||
-                          tier.title === "Ultra Plan"
-                            ? "primary.light"
-                            : "primary.main"
-                      }}
-                    />
-                    <Typography variant="subtitle2" component="span">
-                      {factor}:{" "}
-                      <strong>
-                        {tier.description
-                          .find((item) => item.includes(factor + ":"))
-                          ?.split(": ")[1] ?? "N/A"}
-                      </strong>
-                    </Typography>
-                  </Box>
-                ))}
-              </CardContent>
-              <CardActions>
-                <Button
-                  fullWidth
-                  variant={
-                    tier.title === "Standard Plan" ||
-                    tier.title === "Ultra Plan"
-                      ? "outlined"
-                      : tier.buttonVariant
-                  }
-                  color={tier.buttonColor}
-                  sx={{
-                    textTransform: "uppercase",
-                    backgroundColor:
-                      tier.title === "Standard Plan" ||
-                      tier.title === "Ultra Plan"
-                        ? "transparent"
-                        : "primary.main",
-                    border:
-                      tier.title === "Standard Plan" ||
-                      tier.title === "Ultra Plan"
-                        ? "2px solid #68a4c4"
-                        : "none",
-                    color:
-                      tier.title === "Standard Plan" ||
-                      tier.title === "Ultra Plan"
-                        ? "#68a4c4"
-                        : "white",
-                    "&:hover": {
-                      backgroundColor:
-                        tier.title === "Standard Plan" ||
-                        tier.title === "Ultra Plan"
-                          ? "#68a4c4"
-                          : "#021123",
-                      color: "white"
-                    }
-                  }}
-                >
-                  {tier.buttonText}
-                </Button>
-              </CardActions>
-            </Card>
-          ))}
+                    {buttonProps.buttonText}
+                  </Button>
+                </CardActions>
+              </Card>
+            );
+          })}
         </Box>
       </Container>
     </>

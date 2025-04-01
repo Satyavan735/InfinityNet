@@ -52,7 +52,7 @@ export const fetchCustomerProfile = async (id) => {
 //Fetach All Customer
 const fetchAllCustomers = async () => {
   try {
-    const response = await axios.get("/api/customer/all-profiles");
+    const response = await axios.get(`${API_BASE_URL}/api/customer/all-profiles`,{headers:getAuthHeaders("application/json")});
     console.log("All Customers:", response.data);
   } catch (error) {
     console.error("Error fetching all profiles", error);
@@ -60,5 +60,28 @@ const fetchAllCustomers = async () => {
 };
 
 
+//Package API
+export const packageService={
+  //Get All Packages
+  getAllPackages:async()=>{
+    return await axios.get(`${API_BASE_URL}/api/packages`,{headers:getAuthHeaders("application/json")});
+  },
+  //Create new package
+  createPackage:async(packageData)=>{
+    return await axios.post(`${API_BASE_URL}/api/packages`,packageData,{headers:getAuthHeaders("application/json")});
+  },
+  //Update package
+  updatePackage: async(id,packageData)=>{
+    return await axios.put(`${API_BASE_URL}/api/packages/${id}`,packageData,{headers:getAuthHeaders("application/json")});
+  },
+  //Delete package
+  deletePackage:async(id)=>{
+    return await axios.delete(`${API_BASE_URL}/api/packages/${id}`,{headers:getAuthHeaders("application/json")});
+  },
+  //Search packages
+  searchPackages:async(title)=>{
+    return await axios.get(`${API_BASE_URL}/api/packages/search?title=${title}`,{headers:getAuthHeaders("application/json")});
+  }
 
+};
 
