@@ -547,7 +547,7 @@ export const FeaturesContent = ({ className }) => {
   );
 };
 
-export const Pricing = ({ packages }) => {
+export const Pricing = ({ packages, onPlanSelect }) => {
   // Function to get button properties based on title
   const getButtonProperties = (title) => {
     switch (title) {
@@ -593,6 +593,12 @@ export const Pricing = ({ packages }) => {
           buttonVariant: "contained",
           buttonColor: "primary"
         };
+    }
+  };
+  const handlePlanSelect = (selectedPlan) => {
+    //Call the parent component's handler with the selected plan data
+    if (onPlanSelect) {
+      onPlanSelect(selectedPlan);
     }
   };
   return (
@@ -774,7 +780,7 @@ export const Pricing = ({ packages }) => {
                     variant={buttonProps.buttonVariant}
                     color={buttonProps.buttonColor}
                     sx={{
-                      textTransform: "uppercase",
+                      textTransform: "capitalize",
                       ...(isSpecial
                         ? {
                             backgroundColor: "transparent",
@@ -793,6 +799,7 @@ export const Pricing = ({ packages }) => {
                             }
                           })
                     }}
+                    onClick={() => handlePlanSelect(tier)}
                   >
                     {buttonProps.buttonText}
                   </Button>
