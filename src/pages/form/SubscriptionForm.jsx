@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
@@ -21,6 +21,9 @@ import ReviewPay from "./ReviewPay";
 import { Form, Formik } from "formik";
 
 import { validationSchema } from "../../assets/js/validationSchema";
+import { paymentService } from "../../api/api";
+import { prefix } from "@fortawesome/free-solid-svg-icons";
+// import Razorpay from "razorpay";
 
 // Define steps array at the top level of the component file
 const steps = ["Personal details", "Address information", "Review and pay"];
@@ -29,6 +32,8 @@ const SubscriptionForm = ({ selectedPlan, onGoBack }) => {
   const [activeStep, setActiveStep] = useState(0);
   const currentValidationSchema = validationSchema[activeStep];
   const [isSubmitted, setIsSubmitted] = useState(false); // New state for submission status
+  const [invoiceId, setInvoiceId] = useState("");
+  const [connectionId, setConnectionId] = useState("");
 
   const handleNext = () => {
     setActiveStep(activeStep + 1);
@@ -57,12 +62,123 @@ const SubscriptionForm = ({ selectedPlan, onGoBack }) => {
       country: ""
     }
   };
+  // Add this useEffect to load Razorpay script
+  useEffect(() => {
+    const loadRazorpayScript = () => {
+      return new Promise((resolve) => {
+        const script = document.createElement("script");
+        script.src = "https://checkout.razorpay.com/v1/checkout.js";
+        script.onload = () => {
+          console.log("Razorpay script loaded");
+          resolve(true);
+        };
+        script.onerror = () => {
+          console.error("Razorpay script failed to load");
+          resolve(false);
+        };
+        document.body.appendChild(script);
+      });
+    };
 
-  const handleSubmit = (values, actions) => {
-    console.log("Form Submitted:", values);
-    setIsSubmitted(true);
-    actions.setSubmitting(false);
-    setActiveStep(activeStep + 1);
+    loadRazorpayScript();
+  }, []);
+  const handleSubmit = async (values, actions) => {
+    if (activeStep === steps.length - 1) {
+      try {
+        // First verify the Razorpay object is available
+        if (!window.Razorpay) {
+          throw new Error("Razorpay payment gateway is not available");
+        }
+
+        const Data = {
+          amount: selectedPlan.price.replace(/\D/g, ""),
+          currency: "INR",
+          receipt: `order_${Date.now()}`,
+          notes: {
+            plan: selectedPlan.title,
+            customerName: values.personalDetails.name,
+            customerEmail: values.personalDetails.email
+          }
+        };
+
+        // Create order on backend
+        const orderResponse = await paymentService.createOrder(Data);
+        const orderData = orderResponse.data;
+
+        // Verify the key is available
+        if (!import.meta.env.VITE_RAZORPAY_KEY) {
+          throw new Error("Razorpay key is not configured");
+        }
+
+        // Razorpay options
+        const options = {
+          key: import.meta.env.VITE_RAZORPAY_KEY,
+          amount: orderData.amount,
+          currency: orderData.currency,
+          name: "InfinityNet",
+          description: selectedPlan.title,
+          image: `${
+            window.location.protocol === "https:" ? "https" : "http"
+          }://${window.location.host}/images/InfinityNetLogo.svg`,
+          image_width: 120,
+          image_height: "auto",
+          order_id: orderData.id,
+          handler: async function (response) {
+            console.log(response.razorpay_signature);
+            try {
+              const verificationResponse = await paymentService.verifyPayment({
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_signature: response.razorpay_signature,
+                formData: values,
+                planDetails: selectedPlan
+              });
+
+              const verificationData = verificationResponse.data;
+              if (verificationData.success) {
+                setInvoiceId(verificationData.invoiceId);
+                setConnectionId(verificationData.connectionId);
+                setIsSubmitted(true);
+                setActiveStep(activeStep + 1);
+              } else {
+                alert(
+                  "Payment verification failed: " + verificationData.message
+                );
+              }
+            } catch (error) {
+              console.error("Verification error:", error);
+              alert("Error verifying payment");
+            }
+          },
+          prefill: {
+            name: values.personalDetails.name,
+            email: values.personalDetails.email,
+            contact: values.personalDetails.phone
+          },
+          theme: {
+            color: "#3399cc"
+          }
+        };
+
+        // Initialize Razorpay with options
+        const rzp = new window.Razorpay(options);
+
+        // Set up event handlers
+        rzp.on("payment.failed", function (response) {
+          alert(`Payment failed: ${response.error.description}`);
+        });
+
+        // Open the payment modal
+        rzp.open();
+      } catch (error) {
+        console.error("Payment error:", error);
+        alert(`Payment failed: ${error.message}`);
+        actions.setSubmitting(false);
+      }
+    } else {
+      setActiveStep(activeStep + 1);
+      actions.setSubmitting(false);
+    }
   };
 
   return (
@@ -343,6 +459,7 @@ const SubscriptionForm = ({ selectedPlan, onGoBack }) => {
                           }
                         }}
                         sx={{ ml: "auto", textTransform: "capitalize" }}
+                        // disabled={isSubmitting}
                       >
                         {activeStep === steps.length - 1 ? "Pay Now" : "Next"}
                       </Button>

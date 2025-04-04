@@ -85,3 +85,28 @@ export const packageService={
 
 };
 
+//Payment Service
+export const paymentService={
+    //create-order
+    createOrder:async(orderData)=>{
+      console.log(orderData);
+      return await axios.post(`${API_BASE_URL}/api/create-order`,orderData,{headers:getAuthHeaders("application/json")});
+    },
+    //verify-payment
+    verifyPayment:async({
+                razorpay_payment_id,
+                razorpay_order_id,
+                razorpay_signature,
+                formData,
+                planDetails
+              })=>{
+     
+      return await axios.post(`${API_BASE_URL}/api/verify-payment`,{
+                razorpay_payment_id,
+                razorpay_order_id,
+                razorpay_signature,
+                formData,
+                planDetails
+              },{headers:getAuthHeaders("application/json")});
+    }
+};
