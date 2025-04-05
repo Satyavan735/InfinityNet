@@ -25,6 +25,8 @@ import { fetchCustomerProfile, paymentService } from "../../api/api";
 import { prefix } from "@fortawesome/free-solid-svg-icons";
 import { useAuth } from "../../api/useAuth";
 import { useNavigate } from "react-router-dom";
+import RazorpayPayment from "../../components/RazorpayPayment";
+
 // import Razorpay from "razorpay";
 
 // Define steps array at the top level of the component file
@@ -39,6 +41,7 @@ const SubscriptionForm = ({ selectedPlan, onGoBack }) => {
   const [connectionId, setConnectionId] = useState("");
   const [customerProfile, setCustomerProfile] = useState("");
   const navigate = useNavigate();
+  const { initiatePayment } = RazorpayPayment();
   const handleNext = () => {
     setActiveStep(activeStep + 1);
   };
@@ -81,129 +84,73 @@ const SubscriptionForm = ({ selectedPlan, onGoBack }) => {
     };
     fetchProfile();
   }, [user.user_data.id]);
-  console.log(customerProfile);
-  // Add this useEffect to load Razorpay script
-  useEffect(() => {
-    const loadRazorpayScript = () => {
-      return new Promise((resolve) => {
-        const script = document.createElement("script");
-        script.src = "https://checkout.razorpay.com/v1/checkout.js";
-        script.onload = () => {
-          console.log("Razorpay script loaded");
-          resolve(true);
-        };
-        script.onerror = () => {
-          console.error("Razorpay script failed to load");
-          resolve(false);
-        };
-        document.body.appendChild(script);
-      });
-    };
 
-    loadRazorpayScript();
-  }, []);
+  // Add this useEffect to load Razorpay script
+  // useEffect(() => {
+  //   const loadRazorpayScript = () => {
+  //     return new Promise((resolve) => {
+  //       const script = document.createElement("script");
+  //       script.src = "https://checkout.razorpay.com/v1/checkout.js";
+  //       script.onload = () => {
+  //         console.log("Razorpay script loaded");
+  //         resolve(true);
+  //       };
+  //       script.onerror = () => {
+  //         console.error("Razorpay script failed to load");
+  //         resolve(false);
+  //       };
+  //       document.body.appendChild(script);
+  //     });
+  //   };
+
+  //   loadRazorpayScript();
+  // }, []);
   const handleSubmit = async (values, actions) => {
+    console.log("Address Details", values.addressDetails);
     if (activeStep === steps.length - 1) {
       try {
-        // First verify the Razorpay object is available
-        if (!window.Razorpay) {
-          throw new Error("Razorpay payment gateway is not available");
-        }
+        // Extract security deposit from plan description (assuming format "Security Deposit: ₹X,XXX (Refundable)")
+        const securityDepositMatch = selectedPlan.description
+          .find((item) => item.includes("Security Deposit"))
+          ?.match(/₹([\d,]+)/);
 
-        const Data = {
-          amount: selectedPlan.price.replace(/\D/g, ""),
-          currency: "INR",
-          receipt: `order_${Date.now()}`,
-          notes: {
-            plan: selectedPlan.title,
-            customerName: values.personalDetails.name,
-            customerEmail: values.personalDetails.email
-          }
-        };
+        const securityDeposit = securityDepositMatch
+          ? parseInt(securityDepositMatch[1].replace(/,/g, ""))
+          : 0;
 
-        // Create order on backend
-        const orderResponse = await paymentService.createOrder(Data);
-        const orderData = orderResponse.data;
+        // Calculate total amount (plan price + security deposit)
+        const planPrice = parseInt(selectedPlan.price.replace(/\D/g, ""));
+        const totalAmount = planPrice + securityDeposit;
 
-        // Verify the key is available
-        if (!import.meta.env.VITE_RAZORPAY_KEY) {
-          throw new Error("Razorpay key is not configured");
-        }
-
-        // Razorpay options
-        const options = {
-          key: import.meta.env.VITE_RAZORPAY_KEY,
-          amount: orderData.amount,
-          currency: orderData.currency,
-          name: "InfinityNet",
-          description: selectedPlan.title,
-          image: "/images/InfinityNetLogo.png",
-          image_width: 120,
-          image_height: 40,
-          order_id: orderData.id,
-          handler: async function (response) {
-            console.log(response.razorpay_signature);
-            try {
-              const verificationResponse = await paymentService.verifyPayment({
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_signature: response.razorpay_signature,
-                formData: values,
-                planDetails: selectedPlan
-              });
-
-              const verificationData = verificationResponse.data;
-              if (verificationData.success) {
-                setInvoiceId(verificationData.invoiceId);
-                setConnectionId(verificationData.connectionId);
-                setIsSubmitted(true);
-                setActiveStep(activeStep + 1);
-              } else {
-                alert(
-                  "Payment verification failed: " + verificationData.message
-                );
-              }
-            } catch (error) {
-              console.error("Verification error:", error);
-              alert("Error verifying payment");
-            }
+        await initiatePayment({
+          amount: totalAmount.toString(),
+          planTitle: selectedPlan.title,
+          customerName: values.personalDetails.name,
+          customerEmail: values.personalDetails.email,
+          customerPhone: values.personalDetails.phone,
+          createOrder: (data) => paymentService.createOrder(data),
+          verifyPayment: (data) =>
+            paymentService.verifyPayment({
+              ...data,
+              formData: {
+                personalDetails: values.personalDetails,
+                addressDetails: values.addressDetails
+              },
+              planDetails: selectedPlan
+            }),
+          onSuccess: (data) => {
+            setInvoiceId(data.invoiceId);
+            setConnectionId(data.connectionId);
+            setIsSubmitted(true);
+            setActiveStep(activeStep + 1);
           },
-          prefill: {
-            name: values.personalDetails.name,
-            email: values.personalDetails.email,
-            contact: values.personalDetails.phone
-          },
-          theme: {
-            color: "#3399cc"
-          },
-          config: {
-            display: {
-              preferences: {
-                hide_default_notes: true // Reduces cookie usage warnings
-              }
-            }
+          onFailure: (message) => {
+            alert(message);
+            actions.setSubmitting(false);
           }
-        };
-        options.modal = {
-          ondismiss: function () {
-            console.log("Razorpay modal closed.");
-            // Optional: delay unmounting or redirection
-          }
-        };
-
-        // Initialize Razorpay with options
-        const rzp = new window.Razorpay(options);
-
-        // Set up event handlers
-        rzp.on("payment.failed", function (response) {
-          alert(`Payment failed: ${response.error.description}`);
         });
-
-        // Open the payment modal
-        rzp.open();
       } catch (error) {
-        console.error("Payment error:", error);
-        alert(`Payment failed: ${error.message}`);
+        alert(error.message);
         actions.setSubmitting(false);
       }
     } else {
