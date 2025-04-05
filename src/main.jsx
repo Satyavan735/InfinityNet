@@ -57,6 +57,7 @@ import Services from "./components/Services.jsx";
 import PricingPlans from "./components/PricingPlans.jsx";
 import Contact from "./components/Contact.jsx";
 import Profile from "./components/Profile.jsx";
+import ActivePlan from "./components/ActivePlan.jsx";
 
 const ProtectedRoute = ({ element, allowedRoles }) => {
   // const { isAuthenticated, loading } = useAuth();
@@ -118,6 +119,7 @@ const Root = () => {
                   element={<Contact className={"section-padding"} />}
                 />
                 <Route path="profile" element={<Profile />} />
+                <Route path="active-plan" element={<ActivePlan />} />
               </Route>
               {/* Default Route Handling */}
               {/* <Route path="/" element={<RedirectBasedOnRole />} /> */}

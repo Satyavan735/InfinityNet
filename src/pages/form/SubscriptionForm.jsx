@@ -21,20 +21,24 @@ import ReviewPay from "./ReviewPay";
 import { Form, Formik } from "formik";
 
 import { validationSchema } from "../../assets/js/validationSchema";
-import { paymentService } from "../../api/api";
+import { fetchCustomerProfile, paymentService } from "../../api/api";
 import { prefix } from "@fortawesome/free-solid-svg-icons";
+import { useAuth } from "../../api/useAuth";
+import { useNavigate } from "react-router-dom";
 // import Razorpay from "razorpay";
 
 // Define steps array at the top level of the component file
 const steps = ["Personal details", "Address information", "Review and pay"];
 
 const SubscriptionForm = ({ selectedPlan, onGoBack }) => {
+  const { user } = useAuth();
   const [activeStep, setActiveStep] = useState(0);
   const currentValidationSchema = validationSchema[activeStep];
   const [isSubmitted, setIsSubmitted] = useState(false); // New state for submission status
   const [invoiceId, setInvoiceId] = useState("");
   const [connectionId, setConnectionId] = useState("");
-
+  const [customerProfile, setCustomerProfile] = useState("");
+  const navigate = useNavigate();
   const handleNext = () => {
     setActiveStep(activeStep + 1);
   };
@@ -43,25 +47,41 @@ const SubscriptionForm = ({ selectedPlan, onGoBack }) => {
     setActiveStep(activeStep - 1);
   };
 
-  const initialValues = {
+  const getInitialValues = (customerProfile) => ({
     personalDetails: {
-      name: "",
-      email: "",
-      phone: "",
-      alternate_number: ""
+      name: customerProfile?.name || "",
+      email: customerProfile?.email || "",
+      phone: customerProfile?.phone || "",
+      alternate_number: customerProfile?.alternateNumber || ""
     },
     addressDetails: {
-      address: "",
-      house_no: "",
-      tal: "",
-      district: "",
-      floor: "",
-      city: "",
-      state: "",
-      zip: "",
-      country: ""
+      address: customerProfile
+        ? `${customerProfile.extra || ""}${
+            customerProfile.extra && customerProfile.area ? ", " : ""
+          }${customerProfile.area || ""}`
+        : "",
+      house_no: customerProfile?.houseNo || "",
+      tal: customerProfile?.tal || "",
+      district: customerProfile?.district || "",
+      floor: customerProfile?.floor || "",
+      city: customerProfile?.city || "",
+      state: customerProfile?.state || "",
+      zip: customerProfile?.zip || "",
+      country: customerProfile?.country || ""
     }
-  };
+  });
+
+  // Then in your component:
+  const [initialValues, setInitialValues] = useState(getInitialValues({}));
+  useEffect(() => {
+    const fetchProfile = async () => {
+      const data = await fetchCustomerProfile(user.user_data.id);
+      setCustomerProfile(data);
+      setInitialValues(getInitialValues(data));
+    };
+    fetchProfile();
+  }, [user.user_data.id]);
+  console.log(customerProfile);
   // Add this useEffect to load Razorpay script
   useEffect(() => {
     const loadRazorpayScript = () => {
@@ -117,11 +137,9 @@ const SubscriptionForm = ({ selectedPlan, onGoBack }) => {
           currency: orderData.currency,
           name: "InfinityNet",
           description: selectedPlan.title,
-          image: `${
-            window.location.protocol === "https:" ? "https" : "http"
-          }://${window.location.host}/images/InfinityNetLogo.svg`,
+          image: "/images/InfinityNetLogo.png",
           image_width: 120,
-          image_height: "auto",
+          image_height: 40,
           order_id: orderData.id,
           handler: async function (response) {
             console.log(response.razorpay_signature);
@@ -157,6 +175,19 @@ const SubscriptionForm = ({ selectedPlan, onGoBack }) => {
           },
           theme: {
             color: "#3399cc"
+          },
+          config: {
+            display: {
+              preferences: {
+                hide_default_notes: true // Reduces cookie usage warnings
+              }
+            }
+          }
+        };
+        options.modal = {
+          ondismiss: function () {
+            console.log("Razorpay modal closed.");
+            // Optional: delay unmounting or redirection
           }
         };
 
@@ -184,6 +215,7 @@ const SubscriptionForm = ({ selectedPlan, onGoBack }) => {
   return (
     <Formik
       initialValues={initialValues}
+      enableReinitialize={true} // This allows Formik to reset when initialValues change
       validationSchema={validationSchema[activeStep]}
       onSubmit={handleSubmit}
     >
@@ -374,28 +406,94 @@ const SubscriptionForm = ({ selectedPlan, onGoBack }) => {
                   ))}
                 </Stepper>
                 {isSubmitted ? (
-                  <Stack spacing={2} useFlexGap>
-                    <Typography variant="h1">📦</Typography>
-                    <Typography variant="h5">
-                      Thank you for your order!
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      textAlign: "center",
+                      p: 4,
+                      my: 4,
+                      borderRadius: 2,
+                      backgroundColor: "background.paper",
+                      boxShadow: 1,
+                      maxWidth: 600,
+                      mx: "auto"
+                    }}
+                  >
+                    <CheckCircleRoundedIcon
+                      sx={{
+                        fontSize: 80,
+                        color: "success.main",
+                        mb: 2
+                      }}
+                    />
+
+                    <Typography variant="h4" sx={{ fontWeight: 700, mb: 1 }}>
+                      Welcome to InfinityNet!
                     </Typography>
+
                     <Typography
                       variant="body1"
-                      sx={{ color: "text.secondary" }}
+                      sx={{ color: "text.secondary", mb: 3 }}
                     >
-                      Your subscription for{" "}
-                      <strong>{selectedPlan.title}</strong> has been received.
+                      Your <strong>{selectedPlan.title}</strong> internet plan
+                      has been successfully activated. Our team will contact you
+                      shortly to schedule your installation.
                     </Typography>
-                    <Button
-                      variant="contained"
+
+                    <Box
                       sx={{
-                        alignSelf: "start",
-                        width: { xs: "100%", sm: "auto" }
+                        display: "flex",
+                        gap: 2,
+                        flexDirection: { xs: "column", sm: "row" },
+                        width: "100%",
+                        justifyContent: "center"
                       }}
                     >
-                      Go to my orders
-                    </Button>
-                  </Stack>
+                      <Button
+                        variant="contained"
+                        startIcon={<ChevronLeftRoundedIcon />}
+                        onClick={onGoBack}
+                        sx={{
+                          px: 4,
+                          textTransform: "capitalize"
+                        }}
+                      >
+                        View Other Plans
+                      </Button>
+
+                      <Button
+                        type="button"
+                        variant="outlined"
+                        endIcon={<ChevronRightRoundedIcon />}
+                        onClick={() =>
+                          navigate("/customer/active-plan", {
+                            state: { connectionId }
+                          })
+                        }
+                        sx={{
+                          px: 4,
+                          textTransform: "capitalize"
+                        }}
+                      >
+                        Installation Details
+                      </Button>
+                    </Box>
+
+                    <Typography
+                      variant="caption"
+                      sx={{
+                        display: "block",
+                        mt: 3,
+                        color: "text.secondary"
+                      }}
+                    >
+                      Connection ID: {connectionId} • Expected activation within
+                      24-48 hours
+                    </Typography>
+                  </Box>
                 ) : (
                   // Form Content
                   <Box
