@@ -110,3 +110,18 @@ export const paymentService={
               },{headers:getAuthHeaders("application/json")});
     }
 };
+
+//Package API
+export const billingService={
+  //Get All Packages
+  getAllBillingDetails:async()=>{
+    return await axios.get(`${API_BASE_URL}/api/billing-details`,{headers:getAuthHeaders("application/json")});
+  },
+  
+  //Delete package
+  deleteInvoice:async(invoice_id)=>{
+    return await axios.delete(`${API_BASE_URL}/api/billing-details/${invoice_id}`,{headers:getAuthHeaders("application/json")});
+  },
+ 
+
+};

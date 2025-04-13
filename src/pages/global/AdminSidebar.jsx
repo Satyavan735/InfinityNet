@@ -46,6 +46,7 @@ import {
   faIdCard,
   faChartPie
 } from "../../assets/js/icons"; // Import globally
+import { useAuth } from "../../api/useAuth";
 // function to generate MenuItem Dynamic
 const Item = ({ title, to, icon, selected, setSelected, isCollapsed }) => {
   const theme = useTheme();
@@ -108,6 +109,7 @@ const TooltipIcon = ({ title, icon, isCollapsed }) => (
 );
 
 const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
+  const { user } = useAuth();
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
   const isLightMode = theme.palette.mode === "light";
@@ -178,9 +180,21 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
                   alignItems="center"
                   ml="15px"
                 >
-                  <Typography variant="h3" color={colors.grey[100]}>
+                  {/* <Typography variant="h3" color={colors.grey[100]}>
                     INFINITY-NET
-                  </Typography>
+                  </Typography> */}
+
+                  <img
+                    src="/images/Infinity Net Main Logo White.svg"
+                    alt="logo"
+                    style={{
+                      width: "9.3rem",
+                      height: "auto",
+                      marginBottom: "1rem",
+                      marginLeft: 0
+                    }}
+                  />
+
                   <IconButton onClick={() => setIsCollapsed(!isCollapsed)}>
                     <MenuOutlinedIcon />
                   </IconButton>
@@ -209,10 +223,10 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
                   fontWeight="bold"
                   sx={{ mt: 1 }}
                 >
-                  Raj Mane
+                  {user.user_data.name}
                 </Typography>
                 <Typography variant="h5" color={colors.greenAccent[500]}>
-                  raj123@gmail.com
+                  {user.user_data.email}
                 </Typography>
               </Box>
             )}
@@ -541,8 +555,9 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
             color={colors.grey[300]}
             textAlign="center"
             py={1}
+            mr={2}
           >
-            &copy; 2025 INFINITY-NET
+            2025 INFINITY-NET
           </Typography>
         </Box>
       </Sidebar>
