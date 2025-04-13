@@ -58,7 +58,8 @@ import PricingPlans from "./components/PricingPlans.jsx";
 import Contact from "./components/Contact.jsx";
 import Profile from "./components/Profile.jsx";
 import ActivePlan from "./components/ActivePlan.jsx";
-
+import { LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 const ProtectedRoute = ({ element, allowedRoles }) => {
   // const { isAuthenticated, loading } = useAuth();
   const { user, loading } = useAuth();
@@ -76,57 +77,62 @@ const Root = () => {
     <StrictMode>
       <StyledEngineProvider injectFirst>
         <AuthProvider>
-          <BrowserRouter>
-            <ToastContainer />
-            <Routes>
-              <Route path="/" element={<LandingPage />}>
-                <Route index element={<Home />} />
-                <Route path="about" element={<AboutUs />} />
-                <Route path="features" element={<Features />} />
-                <Route path="services" element={<Services />} />
-                <Route path="pricing" element={<PricingPlans />} />
-                <Route
-                  path="contact"
-                  element={<Contact className={"section-padding"} />}
-                />
-              </Route>
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
-              {/*Role-Based Redirection */}
-              <Route
-                path="/admin/*"
-                element={
-                  <ProtectedRoute element={<App />} allowedRoles={["ADMIN"]} />
-                }
-              />
-              {/* Customer Dashboard with Nested Routes */}
-              <Route
-                path="/customer/*"
-                element={
-                  <ProtectedRoute
-                    element={<CustomerDashboard />}
-                    allowedRoles={["USER"]}
+          <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <BrowserRouter>
+              <ToastContainer />
+              <Routes>
+                <Route path="/" element={<LandingPage />}>
+                  <Route index element={<Home />} />
+                  <Route path="about" element={<AboutUs />} />
+                  <Route path="features" element={<Features />} />
+                  <Route path="services" element={<Services />} />
+                  <Route path="pricing" element={<PricingPlans />} />
+                  <Route
+                    path="contact"
+                    element={<Contact className={"section-padding"} />}
                   />
-                }
-              >
-                <Route index element={<Home />} />
-                <Route path="about" element={<AboutUs />} />
-                <Route path="features" element={<Features />} />
-                <Route path="services" element={<Services />} />
-                <Route path="pricing" element={<PricingPlans />} />
+                </Route>
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                {/*Role-Based Redirection */}
                 <Route
-                  path="contact"
-                  element={<Contact className={"section-padding"} />}
+                  path="/admin/*"
+                  element={
+                    <ProtectedRoute
+                      element={<App />}
+                      allowedRoles={["ADMIN"]}
+                    />
+                  }
                 />
-                <Route path="profile" element={<Profile />} />
-                <Route path="active-plan" element={<ActivePlan />} />
-              </Route>
-              {/* Default Route Handling */}
-              {/* <Route path="/" element={<RedirectBasedOnRole />} /> */}
+                {/* Customer Dashboard with Nested Routes */}
+                <Route
+                  path="/customer/*"
+                  element={
+                    <ProtectedRoute
+                      element={<CustomerDashboard />}
+                      allowedRoles={["USER"]}
+                    />
+                  }
+                >
+                  <Route index element={<Home />} />
+                  <Route path="about" element={<AboutUs />} />
+                  <Route path="features" element={<Features />} />
+                  <Route path="services" element={<Services />} />
+                  <Route path="pricing" element={<PricingPlans />} />
+                  <Route
+                    path="contact"
+                    element={<Contact className={"section-padding"} />}
+                  />
+                  <Route path="profile" element={<Profile />} />
+                  <Route path="active-plan" element={<ActivePlan />} />
+                </Route>
+                {/* Default Route Handling */}
+                {/* <Route path="/" element={<RedirectBasedOnRole />} /> */}
 
-              {/*              <Route path="/*" element={<ProtectedRoute element={<App />} />} /> */}
-            </Routes>
-          </BrowserRouter>
+                {/*              <Route path="/*" element={<ProtectedRoute element={<App />} />} /> */}
+              </Routes>
+            </BrowserRouter>
+          </LocalizationProvider>
         </AuthProvider>
       </StyledEngineProvider>
     </StrictMode>

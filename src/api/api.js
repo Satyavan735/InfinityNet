@@ -111,17 +111,61 @@ export const paymentService={
     }
 };
 
-//Package API
+//Billing API
 export const billingService={
-  //Get All Packages
+  //Get All Invoices
   getAllBillingDetails:async()=>{
     return await axios.get(`${API_BASE_URL}/api/billing-details`,{headers:getAuthHeaders("application/json")});
   },
   
-  //Delete package
+  //Delete Invoice
   deleteInvoice:async(invoice_id)=>{
     return await axios.delete(`${API_BASE_URL}/api/billing-details/${invoice_id}`,{headers:getAuthHeaders("application/json")});
   },
  
+
+};
+
+//Invoice API
+export const incomeService={
+  //Get All Incomes
+  getAllIncome:async()=>{
+    return await axios.get(`${API_BASE_URL}/api/income`,{headers:getAuthHeaders("application/json")});
+  },
+  //Create new Income
+  createIncome:async(incomeData)=>{
+    return await axios.post(`${API_BASE_URL}/api/income`,incomeData,{headers:getAuthHeaders("application/json")});
+  },
+  //Update Income
+  updateIncome: async(id,incomeData)=>{
+    return await axios.put(`${API_BASE_URL}/api/income/${id}`,incomeData,{headers:getAuthHeaders("application/json")});
+  },
+  //Delete Income
+  deleteIncome:async(id)=>{
+    return await axios.delete(`${API_BASE_URL}/api/income/${id}`,{headers:getAuthHeaders("application/json")});
+  },
+  
+
+};
+
+//Expense API
+export const expenseService={
+  //Get All Expense
+  getAllExpense:async()=>{
+    return await axios.get(`${API_BASE_URL}/api/expense`,{headers:getAuthHeaders("application/json")});
+  },
+  //Create new Expense
+  createExpense:async(expenseData)=>{
+    return await axios.post(`${API_BASE_URL}/api/expense`,expenseData,{headers:getAuthHeaders("application/json")});
+  },
+  //Update Expense
+  updateExpense: async(id,expenseData)=>{
+    return await axios.put(`${API_BASE_URL}/api/expense/${id}`,expenseData,{headers:getAuthHeaders("application/json")});
+  },
+  //Delete Expense
+  deleteExpense:async(id)=>{
+    return await axios.delete(`${API_BASE_URL}/api/expense/${id}`,{headers:getAuthHeaders("application/json")});
+  },
+  
 
 };
