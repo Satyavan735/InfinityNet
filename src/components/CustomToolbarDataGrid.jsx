@@ -62,3 +62,54 @@ const CustomToolbarDataGrid = () => {
 };
 
 export default CustomToolbarDataGrid;
+
+// Primary Toolbar (new version with fixed colors)
+export const PrimaryToolbar = () => {
+  return (
+    <Box
+      display="flex"
+      justifyContent="space-between"
+      alignItems="center"
+      p={1}
+      sx={{
+        borderBottom: "1px solid #ccc",
+        mb: 2
+      }}
+    >
+      <Box
+        sx={{
+          display: "flex",
+          gap: "8px",
+          "& .MuiButtonBase-root": {
+            backgroundColor: "#1976d2", // Primary blue
+            color: "#fff", // White text
+            borderRadius: "5px",
+            padding: "5px 10px",
+            minWidth: "40px",
+            "&:hover": {
+              backgroundColor: "#1565c0" // Darker blue on hover
+            }
+          }
+        }}
+      >
+        <GridToolbar />
+      </Box>
+      <Box
+        sx={{
+          background: "f2f0f0",
+          padding: "5px",
+          borderRadius: "5px",
+          display: "flex",
+          alignItems: "center",
+          "& .MuiInputBase-root": {
+            borderRadius: "4px",
+            paddingLeft: "4px",
+            border: "1px solid #ccc" // Simple border
+          }
+        }}
+      >
+        <GridToolbarQuickFilter />
+      </Box>
+    </Box>
+  );
+};

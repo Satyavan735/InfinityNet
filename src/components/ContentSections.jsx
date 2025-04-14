@@ -547,7 +547,7 @@ export const FeaturesContent = ({ className }) => {
   );
 };
 
-export const Pricing = ({ packages, onPlanSelect }) => {
+export const Pricing = ({ activePlan, packages, onPlanSelect }) => {
   // Function to get button properties based on title
   const getButtonProperties = (title) => {
     switch (title) {
@@ -651,6 +651,9 @@ export const Pricing = ({ packages, onPlanSelect }) => {
           {packages.map((tier) => {
             const buttonProps = getButtonProperties(tier.title);
             const isSpecial = buttonProps.isSpecial || false;
+            const isActivePlan =
+              activePlan && activePlan.planName === tier.title;
+
             return (
               <Card
                 key={tier.title}
@@ -777,11 +780,22 @@ export const Pricing = ({ packages, onPlanSelect }) => {
                 <CardActions>
                   <Button
                     fullWidth
-                    variant={buttonProps.buttonVariant}
-                    color={buttonProps.buttonColor}
+                    variant={
+                      isActivePlan ? "contained" : buttonProps.buttonVariant
+                    }
+                    color={isActivePlan ? "success" : buttonProps.buttonColor}
+                    disabled={isActivePlan}
                     sx={{
                       textTransform: "capitalize",
-                      ...(isSpecial
+                      ...(isActivePlan
+                        ? {
+                            backgroundColor: "#b2fab4", // Light green
+                            color: "#1b5e20", // Dark green text
+                            "&:hover": {
+                              backgroundColor: "#a5d6a7"
+                            }
+                          }
+                        : isSpecial
                         ? {
                             backgroundColor: "transparent",
                             border: "2px solid #68a4c4",
@@ -801,7 +815,7 @@ export const Pricing = ({ packages, onPlanSelect }) => {
                     }}
                     onClick={() => handlePlanSelect(tier)}
                   >
-                    {buttonProps.buttonText}
+                    {isActivePlan ? "Active Plan" : buttonProps.buttonText}
                   </Button>
                 </CardActions>
               </Card>

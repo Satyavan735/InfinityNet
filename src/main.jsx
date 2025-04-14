@@ -61,6 +61,7 @@ import ActivePlan from "./components/ActivePlan.jsx";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import UpgradePlan from "./components/UpgradePlan.jsx";
+
 const ProtectedRoute = ({ element, allowedRoles }) => {
   // const { isAuthenticated, loading } = useAuth();
   const { user, loading } = useAuth();

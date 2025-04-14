@@ -37,7 +37,11 @@ const PricingPlans = () => {
       />
       {/* conditionaly render pricing or subscription form */}
       {!selectedPlan ? (
-        <Pricing packages={packages} onPlanSelect={handlePlanSelect} />
+        <Pricing
+          activePlan={null}
+          packages={packages}
+          onPlanSelect={handlePlanSelect}
+        />
       ) : (
         <SubscriptionForm selectedPlan={selectedPlan} onGoBack={handleGoBack} />
       )}

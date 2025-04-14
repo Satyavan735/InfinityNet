@@ -85,26 +85,6 @@ const SubscriptionForm = ({ selectedPlan, onGoBack }) => {
     fetchProfile();
   }, [user.user_data.id]);
 
-  // Add this useEffect to load Razorpay script
-  // useEffect(() => {
-  //   const loadRazorpayScript = () => {
-  //     return new Promise((resolve) => {
-  //       const script = document.createElement("script");
-  //       script.src = "https://checkout.razorpay.com/v1/checkout.js";
-  //       script.onload = () => {
-  //         console.log("Razorpay script loaded");
-  //         resolve(true);
-  //       };
-  //       script.onerror = () => {
-  //         console.error("Razorpay script failed to load");
-  //         resolve(false);
-  //       };
-  //       document.body.appendChild(script);
-  //     });
-  //   };
-
-  //   loadRazorpayScript();
-  // }, []);
   const handleSubmit = async (values, actions) => {
     console.log("Address Details", values.addressDetails);
     if (activeStep === steps.length - 1) {
