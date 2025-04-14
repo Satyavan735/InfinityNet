@@ -98,7 +98,8 @@ export const paymentService={
                 razorpay_order_id,
                 razorpay_signature,
                 formData,
-                planDetails
+                planDetails,
+                user_id
               })=>{
      
       return await axios.post(`${API_BASE_URL}/api/verify-payment`,{
@@ -106,7 +107,8 @@ export const paymentService={
                 razorpay_order_id,
                 razorpay_signature,
                 formData,
-                planDetails
+                planDetails,
+                user_id
               },{headers:getAuthHeaders("application/json")});
     }
 };
@@ -185,6 +187,17 @@ export const networkConnectionService={
   deleteConnection:async(connection_id)=>{
     return await axios.delete(`${API_BASE_URL}/api/network-connections/${connection_id}`,{headers:getAuthHeaders("application/json")});
   },
+  
+
+};
+
+//Active Plan Api
+export const activePlanService={
+  //Get Active Plan 
+  getActivePlanByUserID:async(user_id)=>{
+    return await axios.get(`${API_BASE_URL}/api/network-connections/user/${user_id}`,{headers:getAuthHeaders("application/json")});
+  },
+ 
   
 
 };

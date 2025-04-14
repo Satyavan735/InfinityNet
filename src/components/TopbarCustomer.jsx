@@ -82,10 +82,14 @@ const TopbarCustomer = () => {
                       </li>
 
                       <li>
-                        <NavLink to="#">Active Plan</NavLink>
+                        <NavLink to="/customer/active-plan">
+                          Active Plan
+                        </NavLink>
                       </li>
                       <li>
-                        <NavLink to="#">Upgrade Plan</NavLink>
+                        <NavLink to="/customer/upgrade-plan">
+                          Upgrade Plan
+                        </NavLink>
                       </li>
                     </ul>
                   </li>

@@ -60,6 +60,7 @@ import Profile from "./components/Profile.jsx";
 import ActivePlan from "./components/ActivePlan.jsx";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import UpgradePlan from "./components/UpgradePlan.jsx";
 const ProtectedRoute = ({ element, allowedRoles }) => {
   // const { isAuthenticated, loading } = useAuth();
   const { user, loading } = useAuth();
@@ -125,6 +126,7 @@ const Root = () => {
                   />
                   <Route path="profile" element={<Profile />} />
                   <Route path="active-plan" element={<ActivePlan />} />
+                  <Route path="upgrade-plan" element={<UpgradePlan />} />
                 </Route>
                 {/* Default Route Handling */}
                 {/* <Route path="/" element={<RedirectBasedOnRole />} /> */}

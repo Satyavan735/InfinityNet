@@ -136,7 +136,8 @@ const SubscriptionForm = ({ selectedPlan, onGoBack }) => {
                 personalDetails: values.personalDetails,
                 addressDetails: values.addressDetails
               },
-              planDetails: selectedPlan
+              planDetails: selectedPlan,
+              user_id: user.user_data.id
             }),
           onSuccess: (data) => {
             setInvoiceId(data.invoiceId);
