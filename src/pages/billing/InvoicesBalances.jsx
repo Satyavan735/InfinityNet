@@ -19,6 +19,7 @@ import { DataGrid } from "@mui/x-data-grid";
 import PackageForm from "../settings/config/PackageForm";
 import CloseIcon from "@mui/icons-material/Close";
 import VisibilityIcon from "@mui/icons-material/Visibility";
+import CustomToolbarDataGrid from "../../components/CustomToolbarDataGrid";
 const InvoicesBalances = () => {
   const [Invoices, setInvoices] = useState([]);
   const [currentInvoice, setCurrentInvoice] = useState(null);
@@ -50,13 +51,13 @@ const InvoicesBalances = () => {
     { field: "customerEmail", headerName: "Customer Email", width: 160 },
     { field: "planName", headerName: "Plan" },
     { field: "amount", headerName: "Amount" },
-    { field: "currency", headerName: "Currency" },
+
     { field: "paymentDate", headerName: "Payment Date" },
     { field: "dueDate", headerName: "Due Date" },
     {
       field: "status", // assuming your DB returns this field
       headerName: "Payment Status",
-
+      width: 160,
       renderCell: (params) => {
         const status = params.row.status; // get status from row
 
@@ -140,9 +141,26 @@ const InvoicesBalances = () => {
           rowsPerPageOptions={[10]}
           getRowId={(row) => row.id}
           autoHeight
+          slots={{ toolbar: CustomToolbarDataGrid }}
+          pageSizeOptions={[10, 20, 50]}
+          pagination
+          initialState={{ pagination: { paginationModel: { pageSize: 10 } } }}
           sx={{
             maxHeight: "70vh", // Maximum height it can grow to
-            minHeight: "200px" // Minimum height when empty
+            minHeight: "200px", // Minimum height when empty
+            // Remove extra padding/margin
+            "& .MuiDataGrid-footerContainer": {
+              padding: "0 !important"
+            },
+
+            // Fix pagination text (p tag inside)
+            "& .MuiTablePagination-root p": {
+              display: "flex",
+              alignItems: "center", // ✅ Vertically center the label
+              height: "100%", // Stretch to match container
+              marginTop: "auto", // Reset any odd alignment
+              marginBottom: "auto"
+            }
           }}
         />
 

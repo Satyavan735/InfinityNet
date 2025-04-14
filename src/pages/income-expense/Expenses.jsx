@@ -26,6 +26,7 @@ import IncomeForm from "./IncomeForm";
 import dayjs from "dayjs";
 import { toast } from "react-toastify";
 import ExpenseForm from "./ExpenseForm";
+import CustomToolbarDataGrid from "../../components/CustomToolbarDataGrid";
 
 const Expenses = () => {
   const [expenses, setExpenses] = useState([]);
@@ -123,7 +124,10 @@ const Expenses = () => {
   return (
     <Box m="10px">
       <Box display="flex" justifyContent="space-between" alignItems="center">
-        <Header title="Expenses" subtitle="Welcome to your Expense" />
+        <Header
+          title="Expenses"
+          subtitle="Monitor and control outgoing costs to keep your budget on track"
+        />
       </Box>
       <div style={{ height: 600, width: "100%" }}>
         <Button
@@ -144,9 +148,26 @@ const Expenses = () => {
           rowsPerPageOptions={[10]}
           getRowId={(row) => row.id}
           autoHeight
+          slots={{ toolbar: CustomToolbarDataGrid }}
+          pageSizeOptions={[10, 20, 50]}
+          pagination
+          initialState={{ pagination: { paginationModel: { pageSize: 10 } } }}
           sx={{
             maxHeight: "70vh", // Maximum height it can grow to
-            minHeight: "200px" // Minimum height when empty
+            minHeight: "200px", // Minimum height when empty
+            // Remove extra padding/margin
+            "& .MuiDataGrid-footerContainer": {
+              padding: "0 !important"
+            },
+
+            // Fix pagination text (p tag inside)
+            "& .MuiTablePagination-root p": {
+              display: "flex",
+              alignItems: "center", // ✅ Vertically center the label
+              height: "100%", // Stretch to match container
+              marginTop: "auto", // Reset any odd alignment
+              marginBottom: "auto"
+            }
           }}
         />
 

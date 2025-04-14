@@ -169,3 +169,22 @@ export const expenseService={
   
 
 };
+
+//Network Connection API
+export const networkConnectionService={
+  //Get All Connection
+  getAllConnection:async()=>{
+    return await axios.get(`${API_BASE_URL}/api/network-connections`,{headers:getAuthHeaders("application/json")});
+  },
+  
+  //Update Status
+  updateConnectionStatus: async(connection_id,status)=>{
+    return await axios.put(`${API_BASE_URL}/api/network-connections/${connection_id}`,status,{headers:getAuthHeaders("application/json")});
+  },
+  //Delete Connection
+  deleteConnection:async(connection_id)=>{
+    return await axios.delete(`${API_BASE_URL}/api/network-connections/${connection_id}`,{headers:getAuthHeaders("application/json")});
+  },
+  
+
+};
