@@ -101,7 +101,11 @@ const SubscriptionForm = ({ selectedPlan, onGoBack }) => {
         // Calculate total amount (plan price + security deposit)
         const planPrice = parseInt(selectedPlan.price.replace(/\D/g, ""));
         const totalAmount = planPrice + securityDeposit;
-
+        // Add security deposit to selected plan
+        const updatedPlan = {
+          ...selectedPlan,
+          securityDeposit: securityDeposit
+        };
         await initiatePayment({
           amount: totalAmount.toString(),
           planTitle: selectedPlan.title,
@@ -116,7 +120,7 @@ const SubscriptionForm = ({ selectedPlan, onGoBack }) => {
                 personalDetails: values.personalDetails,
                 addressDetails: values.addressDetails
               },
-              planDetails: selectedPlan,
+              planDetails: updatedPlan,
               user_id: user.user_data.id
             }),
           onSuccess: (data) => {
