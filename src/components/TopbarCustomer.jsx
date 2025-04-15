@@ -92,13 +92,15 @@ const TopbarCustomer = () => {
                   <li
                     className={`dropdown ${isDropdownActive ? "active" : ""}`}
                   >
-                    <NavLink to="/customer/invoices">
+                    <NavLink to="/customer/customer-invoices">
                       <span>Billing</span>
                       <i className="bi bi-chevron-down toggle-dropdown"></i>
                     </NavLink>
                     <ul>
                       <li>
-                        <NavLink to="/customer/invoices">Invoice</NavLink>
+                        <NavLink to="/customer/customer-invoices">
+                          Invoice
+                        </NavLink>
                       </li>
 
                       <li>
@@ -120,15 +122,11 @@ const TopbarCustomer = () => {
                   <li
                     className={`dropdown ${isDropdownActive ? "active" : ""}`}
                   >
-                    <NavLink to="/customer/complaints">
+                    <NavLink to="/customer/report-issue">
                       <span>Internet Help & Complaints</span>
                       <i className="bi bi-chevron-down toggle-dropdown"></i>
                     </NavLink>
                     <ul>
-                      <li>
-                        <NavLink to="/customer/complaints">All </NavLink>
-                      </li>
-
                       <li>
                         <NavLink to="/customer/report-issue">
                           Report a Connectivity Issue

@@ -282,6 +282,9 @@ const ActivePlan = () => {
                 slots={{ toolbar: PrimaryToolbar }}
                 pageSizeOptions={[10, 20, 50]}
                 pagination
+                localeText={{
+                  noRowsLabel: "No active plans available"
+                }}
                 initialState={{
                   pagination: { paginationModel: { pageSize: 10 } }
                 }}

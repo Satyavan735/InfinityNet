@@ -139,6 +139,11 @@ export const billingService={
   getAllBillingDetails:async()=>{
     return await axios.get(`${API_BASE_URL}/api/billing-details`,{headers:getAuthHeaders("application/json")});
   },
+
+   //Get All Invoices By userID
+   getAllBillingDetailsByUserID:async(user_id)=>{
+    return await axios.get(`${API_BASE_URL}/api/billing-details/user/${user_id}`,{headers:getAuthHeaders("application/json")});
+  },
   
   //Delete Invoice
   deleteInvoice:async(invoice_id)=>{

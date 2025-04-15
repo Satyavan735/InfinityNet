@@ -61,6 +61,12 @@ import ActivePlan from "./components/ActivePlan.jsx";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import UpgradePlan from "./components/UpgradePlan.jsx";
+import CustomerInvoice from "./components/CustomerInvoice.jsx";
+import TransactionLog from "./components/TransactionLog.jsx";
+import RechargeHistory from "./components/RechargeHistory.jsx";
+import PayBils from "./components/PayBils.jsx";
+import ReportIssue from "./components/ReportIssue.jsx";
+import TrackStatus from "./components/TrackStatus.jsx";
 
 const ProtectedRoute = ({ element, allowedRoles }) => {
   // const { isAuthenticated, loading } = useAuth();
@@ -128,6 +134,18 @@ const Root = () => {
                   <Route path="profile" element={<Profile />} />
                   <Route path="active-plan" element={<ActivePlan />} />
                   <Route path="upgrade-plan" element={<UpgradePlan />} />
+                  <Route
+                    path="customer-invoices"
+                    element={<CustomerInvoice />}
+                  />
+                  <Route path="transaction-log" element={<TransactionLog />} />
+                  <Route
+                    path="recharge-history"
+                    element={<RechargeHistory />}
+                  />
+                  <Route path="pay-bills" element={<PayBils />} />
+                  <Route path="report-issue" element={<ReportIssue />} />
+                  <Route path="track-status" element={<TrackStatus />} />
                 </Route>
                 {/* Default Route Handling */}
                 {/* <Route path="/" element={<RedirectBasedOnRole />} /> */}
