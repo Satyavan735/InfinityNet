@@ -22,6 +22,8 @@ import {
 import React, { useEffect, useState } from "react";
 import Header from "../../components/Header";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
+import UpgradeIcon from "@mui/icons-material/Upgrade";
+import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import CloseIcon from "@mui/icons-material/Close";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import { networkConnectionService } from "../../api/api";
@@ -165,7 +167,7 @@ const AllCustomerDetails = () => {
     {
       field: "customerName",
       headerName: "Customer Name",
-      width: 180,
+      width: 150,
       editable: false
     },
 
@@ -186,10 +188,16 @@ const AllCustomerDetails = () => {
     {
       field: "status",
       headerName: "Status",
-      width: 120,
+      width: 150,
       editable: true,
       type: "singleSelect",
-      valueOptions: ["Active", "Inactive", "Pending"],
+      valueOptions: [
+        "Active",
+        "Inactive",
+        "Pending",
+        "Plan Upgraded",
+        "Plan Expired"
+      ],
       renderEditCell: (params) => (
         <Select
           value={params.value}
@@ -226,6 +234,14 @@ const AllCustomerDetails = () => {
           case "Pending":
             icon = <ErrorOutline />;
             color = "warning";
+            break;
+          case "Plan Upgraded":
+            icon = <UpgradeIcon />;
+            color = "info";
+            break;
+          case "Plan Expired":
+            icon = <HighlightOffIcon />;
+            color = "default";
             break;
           default:
             icon = null;
@@ -421,8 +437,12 @@ const AllCustomerDetails = () => {
                   <Chip
                     label={currentConnection.status}
                     color={
-                      currentConnection.status.toLowerCase() === "active"
+                      currentConnection.status === "Pending"
+                        ? "warning"
+                        : currentConnection.status === "Active"
                         ? "success"
+                        : currentConnection.status === "Plan Upgraded"
+                        ? "info"
                         : "error"
                     }
                     sx={{

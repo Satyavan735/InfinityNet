@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-unused-vars */
 import React, { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { PageTitle } from "./ContentSections";
 import {
   Box,
@@ -19,7 +19,8 @@ import {
   List,
   ListItem,
   ListItemIcon,
-  Tooltip
+  Tooltip,
+  Button
 } from "@mui/material";
 
 import { useAuth } from "../api/useAuth";
@@ -35,11 +36,12 @@ import {
   Phone,
   Public
 } from "@mui/icons-material";
+import UpgradeIcon from "@mui/icons-material/Upgrade";
 import dayjs from "dayjs";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import CloseIcon from "@mui/icons-material/Close";
 import VisibilityIcon from "@mui/icons-material/Visibility";
-
+import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import {
   Delete as DeleteIcon,
   Edit as EditIcon,
@@ -53,11 +55,10 @@ const ActivePlan = () => {
   const { state } = useLocation();
   const connectionId = state?.connectionId;
   const [activePlans, setActivePlans] = useState(null);
-  const [openForm, setOpenForm] = useState(false);
   const [currentActivePlan, setCurrentActivePlan] = useState(null);
   const [openDetails, setOpenDetails] = useState(false);
   const [loading, setLoading] = useState(true);
-
+  const navigate = useNavigate();
   const { user } = useAuth();
 
   const loadActivePlan = async () => {
@@ -81,9 +82,12 @@ const ActivePlan = () => {
   useEffect(() => {
     loadActivePlan();
   }, []);
-  const handleFormSuccess = () => {
-    setOpenForm(false);
-    loadActivePlan();
+  const handleUpgradePlan = (planData) => {
+    navigate("/customer/upgrade-plan", {
+      state: {
+        activePlan: planData
+      }
+    });
   };
   const columns = [
     {
@@ -107,7 +111,7 @@ const ActivePlan = () => {
     {
       field: "customerName",
       headerName: "Customer Name",
-      width: 230,
+      width: 200,
       editable: false
     },
 
@@ -128,7 +132,7 @@ const ActivePlan = () => {
     {
       field: "status",
       headerName: "Status",
-      width: 130,
+      width: 150,
       renderCell: (params) => {
         let icon;
         let color;
@@ -145,6 +149,14 @@ const ActivePlan = () => {
           case "Pending":
             icon = <ErrorOutline />;
             color = "warning";
+            break;
+          case "Plan Upgraded":
+            icon = <UpgradeIcon />;
+            color = "info";
+            break;
+          case "Plan Expired":
+            icon = <HighlightOffIcon />;
+            color = "default";
             break;
           default:
             icon = null;
@@ -173,7 +185,7 @@ const ActivePlan = () => {
     {
       field: "actions",
       headerName: "Actions",
-      width: 180, // Increased width to accommodate new button
+      width: 240, // Increased width to accommodate new button
       renderCell: (params) => (
         <>
           <Tooltip title="View Details" arrow>
@@ -187,17 +199,54 @@ const ActivePlan = () => {
               <VisibilityIcon />
             </IconButton>
           </Tooltip>
+          <Tooltip
+            title={
+              params.row.status === "Inactive"
+                ? "Cannot upgrade inactive plan"
+                : params.row.status === "Pending"
+                ? "Cannot upgrade pending plan"
+                : "Upgrade Plan"
+            }
+            arrow
+          >
+            <Box
+              component="span"
+              sx={{
+                display: "inline-block",
+                maxWidth: "100%", // Prevents overflow
+                marginLeft: 2
+              }}
+            >
+              <Button
+                disabled={
+                  params.row.status === "Inactive" ||
+                  params.row.status === "Pending"
+                }
+                onClick={() => handleUpgradePlan(params.row)}
+                aria-label="upgrade plan"
+                color="primary"
+                size="small"
+                variant="contained"
+                startIcon={<UpgradeIcon />}
+                sx={{
+                  ml: 1,
+                  textTransform: "none",
+                  whiteSpace: "nowrap", // Prevent text wrapping
+                  minWidth: 120, // Optional: set a consistent button width
+                  ...((params.row.status === "Inactive" ||
+                    params.row.status === "Pending") && {
+                    opacity: 0.7
+                  })
+                }}
+              >
+                Upgrade Plan
+              </Button>
+            </Box>
+          </Tooltip>
         </>
       )
     }
   ];
-  if (loading) {
-    return (
-      <Box sx={{ p: 4, display: "flex", justifyContent: "center" }}>
-        <CircularProgress />
-      </Box>
-    );
-  }
 
   return (
     <>
@@ -208,7 +257,12 @@ const ActivePlan = () => {
         }
       />
       <Box sx={{ p: 2 }}>
-        {!activePlans ? (
+        {/* conditionaly render pricing or subscription form */}
+        {loading ? (
+          <Box sx={{ p: 4, display: "flex", justifyContent: "center" }}>
+            <CircularProgress />
+          </Box>
+        ) : !activePlans ? (
           <Box sx={{ p: 4 }}>
             <Alert severity="info">No active plan found</Alert>
           </Box>
@@ -332,6 +386,8 @@ const ActivePlan = () => {
                             ? "warning"
                             : currentActivePlan.status === "Active"
                             ? "success"
+                            : currentActivePlan.status === "Plan Upgraded"
+                            ? "info"
                             : "error"
                         }
                         size="small"

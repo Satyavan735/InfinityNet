@@ -110,6 +110,26 @@ export const paymentService={
                 planDetails,
                 user_id
               },{headers:getAuthHeaders("application/json")});
+    },
+
+    //Upgrade Plan
+    //create-order
+    createUpgradeOrder:async(orderUpdateData,existingConnectionID)=>{
+    
+      return await axios.post(`${API_BASE_URL}/api/create-upgrade-order/${existingConnectionID}`,orderUpdateData,{headers:getAuthHeaders("application/json")});
+    },
+    //verify-payment
+    verifyUpgradePayment:async(paymentData)=>{
+     
+      return await axios.post(`${API_BASE_URL}/api/verify-upgrade-payment`,{
+       
+      planDetails:paymentData.planDetails,
+      razorpay_payment_id: paymentData.razorpay_payment_id,
+      razorpay_order_id: paymentData.razorpay_order_id,
+      razorpay_signature: paymentData.razorpay_signature,
+      existing_connection_id: paymentData.existing_connection_id,
+      user_id: paymentData.user_id
+      },{headers:getAuthHeaders("application/json")});
     }
 };
 
@@ -198,6 +218,12 @@ export const activePlanService={
     return await axios.get(`${API_BASE_URL}/api/network-connections/user/${user_id}`,{headers:getAuthHeaders("application/json")});
   },
  
-  
+  //Get Active Plan By ConnectionID
+  getActivePlanByConnectionID:async(connection_id)=>{
+    return await axios.get(`${API_BASE_URL}/api/network-connections/${connection_id}`,{headers:getAuthHeaders("application/json")});
+  },
+ 
 
 };
+
+

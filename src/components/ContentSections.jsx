@@ -787,7 +787,16 @@ export const Pricing = ({ activePlan, packages, onPlanSelect }) => {
                     disabled={isActivePlan}
                     sx={{
                       textTransform: "capitalize",
-                      ...(isActivePlan
+                      ...(isActivePlan && isSpecial
+                        ? {
+                            backgroundColor: "#f5f5f5 !important", // light gray background
+                            color: "#555 !important", // darker gray text
+                            border: "1px solid #ccc",
+                            "&:hover": {
+                              backgroundColor: "#e0e0e0 !important"
+                            }
+                          }
+                        : isActivePlan
                         ? {
                             backgroundColor: "#b2fab4", // Light green
                             color: "#1b5e20", // Dark green text

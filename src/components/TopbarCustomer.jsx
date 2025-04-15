@@ -86,11 +86,6 @@ const TopbarCustomer = () => {
                           Active Plan
                         </NavLink>
                       </li>
-                      <li>
-                        <NavLink to="/customer/upgrade-plan">
-                          Upgrade Plan
-                        </NavLink>
-                      </li>
                     </ul>
                   </li>
                   {/* Billing */}

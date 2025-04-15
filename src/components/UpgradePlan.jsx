@@ -1,45 +1,30 @@
+/* eslint-disable no-unused-vars */
 import React, { useEffect, useState } from "react";
 import { PageTitle, Pricing } from "./ContentSections";
 import { activePlanService, packageService } from "../api/api";
 import UpgradeSubscription from "../pages/form/UpgradeSubscription";
 import { useAuth } from "../api/useAuth";
 import { Box, CircularProgress } from "@mui/material";
+import { useLocation } from "react-router-dom";
 
 const UpgradePlan = () => {
   const [packages, setPackages] = useState([]);
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [activePlan, setActivePlan] = useState(null);
 
+  const { state } = useLocation();
+  const [activePlan, setActivePlan] = useState(state?.activePlan || null); // Initialize with state
   const { user } = useAuth();
-  useEffect(() => {
-    const loadActivePlan = async () => {
-      try {
-        setLoading(true);
-        const response = await activePlanService.getActivePlanByUserID(
-          user.user_data.id
-        );
-        setActivePlan(response.data);
-      } catch (err) {
-        console.error("Error loading active plan:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
 
-    loadActivePlan();
-  }, [user.user_data.id]);
+  console.log(activePlan); // This should be inside useEffect if needed for debugging
+
   const handlePlanSelect = (plan) => {
     setSelectedPlan(plan);
   };
-  //This function resets the selected plan(goes back to pricing)
+
   const handleGoBack = () => {
     setSelectedPlan(null);
   };
-
-  useEffect(() => {
-    loadPackages();
-  }, []);
 
   const loadPackages = async () => {
     try {
@@ -50,6 +35,14 @@ const UpgradePlan = () => {
     }
   };
 
+  useEffect(() => {
+    // First check if we have activePlan from state
+    if (state?.activePlan) {
+      setActivePlan(state.activePlan);
+      setLoading(false);
+    }
+    loadPackages();
+  }, [state]); // Add state to dependency array
   return (
     <>
       <PageTitle
@@ -89,6 +82,7 @@ const UpgradePlan = () => {
         />
       ) : (
         <UpgradeSubscription
+          activePlan={activePlan}
           selectedPlan={selectedPlan}
           onGoBack={handleGoBack}
         />
