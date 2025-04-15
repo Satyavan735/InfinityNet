@@ -1,7 +1,9 @@
 /* eslint-disable no-unused-vars */
 import {
   Avatar,
+  Badge,
   Button,
+  Chip,
   Divider,
   IconButton,
   ListItemIcon,
@@ -16,11 +18,13 @@ import { useAuth } from "../api/useAuth";
 import { Logout, PersonAdd, Settings } from "@mui/icons-material";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPerson, faUser } from "@fortawesome/free-solid-svg-icons";
+import { usePlanNotification } from "../context/PlanNotificationContext";
 
 const TopbarCustomer = () => {
   const { user, logout } = useAuth();
   const location = useLocation(); // Get current route
   const navigate = useNavigate(); // Navigation function
+  const { expired } = usePlanNotification();
   // Check if any dropdown item is active
   const isDropdownActive =
     location.pathname.startsWith("/customer/pricing") ||
@@ -94,18 +98,11 @@ const TopbarCustomer = () => {
                   >
                     <NavLink to="/customer/customer-invoices">
                       <span>Billing</span>
-                      <i className="bi bi-chevron-down toggle-dropdown"></i>
                     </NavLink>
                     <ul>
                       <li>
                         <NavLink to="/customer/customer-invoices">
                           Invoice
-                        </NavLink>
-                      </li>
-
-                      <li>
-                        <NavLink to="/customer/transaction-log">
-                          Transaction Log
                         </NavLink>
                       </li>
                       <li>
@@ -114,7 +111,17 @@ const TopbarCustomer = () => {
                         </NavLink>
                       </li>
                       <li>
-                        <NavLink to="/customer/pay-bills">Pay Bills</NavLink>
+                        <NavLink to="/customer/pay-bills">
+                          Pay Bills{" "}
+                          {expired && (
+                            <Chip
+                              label="Plan Expired"
+                              color="error"
+                              size="small"
+                              sx={{ marginLeft: 1 }}
+                            />
+                          )}
+                        </NavLink>
                       </li>
                     </ul>
                   </li>

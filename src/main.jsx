@@ -62,11 +62,13 @@ import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import UpgradePlan from "./components/UpgradePlan.jsx";
 import CustomerInvoice from "./components/CustomerInvoice.jsx";
-import TransactionLog from "./components/TransactionLog.jsx";
 import RechargeHistory from "./components/RechargeHistory.jsx";
 import PayBils from "./components/PayBils.jsx";
 import ReportIssue from "./components/ReportIssue.jsx";
 import TrackStatus from "./components/TrackStatus.jsx";
+
+import ExpiredPlanBanner from "./pages/global/ExpiredPlanBanner.jsx";
+import { PlanNotificationProvider } from "./context/PlanNotificationContext.jsx";
 
 const ProtectedRoute = ({ element, allowedRoles }) => {
   // const { isAuthenticated, loading } = useAuth();
@@ -85,75 +87,78 @@ const Root = () => {
     <StrictMode>
       <StyledEngineProvider injectFirst>
         <AuthProvider>
-          <LocalizationProvider dateAdapter={AdapterDayjs}>
-            <BrowserRouter>
-              <ToastContainer />
-              <Routes>
-                <Route path="/" element={<LandingPage />}>
-                  <Route index element={<Home />} />
-                  <Route path="about" element={<AboutUs />} />
-                  <Route path="features" element={<Features />} />
-                  <Route path="services" element={<Services />} />
-                  <Route path="pricing" element={<PricingPlans />} />
-                  <Route
-                    path="contact"
-                    element={<Contact className={"section-padding"} />}
-                  />
-                </Route>
-                <Route path="/login" element={<Login />} />
-                <Route path="/register" element={<Register />} />
-                {/*Role-Based Redirection */}
-                <Route
-                  path="/admin/*"
-                  element={
-                    <ProtectedRoute
-                      element={<App />}
-                      allowedRoles={["ADMIN"]}
+          <PlanNotificationProvider>
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <ExpiredPlanBanner />
+              <BrowserRouter>
+                <ToastContainer />
+                <Routes>
+                  <Route path="/" element={<LandingPage />}>
+                    <Route index element={<Home />} />
+                    <Route path="about" element={<AboutUs />} />
+                    <Route path="features" element={<Features />} />
+                    <Route path="services" element={<Services />} />
+                    <Route path="pricing" element={<PricingPlans />} />
+                    <Route
+                      path="contact"
+                      element={<Contact className={"section-padding"} />}
                     />
-                  }
-                />
-                {/* Customer Dashboard with Nested Routes */}
-                <Route
-                  path="/customer/*"
-                  element={
-                    <ProtectedRoute
-                      element={<CustomerDashboard />}
-                      allowedRoles={["USER"]}
+                  </Route>
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/register" element={<Register />} />
+                  {/*Role-Based Redirection */}
+                  <Route
+                    path="/admin/*"
+                    element={
+                      <ProtectedRoute
+                        element={<App />}
+                        allowedRoles={["ADMIN"]}
+                      />
+                    }
+                  />
+                  {/* Customer Dashboard with Nested Routes */}
+                  <Route
+                    path="/customer/*"
+                    element={
+                      <ProtectedRoute
+                        element={<CustomerDashboard />}
+                        allowedRoles={["USER"]}
+                      />
+                    }
+                  >
+                    <Route index element={<Home />} />
+                    <Route path="about" element={<AboutUs />} />
+                    <Route path="features" element={<Features />} />
+                    <Route path="services" element={<Services />} />
+                    <Route path="pricing" element={<PricingPlans />} />
+                    <Route
+                      path="contact"
+                      element={<Contact className={"section-padding"} />}
                     />
-                  }
-                >
-                  <Route index element={<Home />} />
-                  <Route path="about" element={<AboutUs />} />
-                  <Route path="features" element={<Features />} />
-                  <Route path="services" element={<Services />} />
-                  <Route path="pricing" element={<PricingPlans />} />
-                  <Route
-                    path="contact"
-                    element={<Contact className={"section-padding"} />}
-                  />
-                  <Route path="profile" element={<Profile />} />
-                  <Route path="active-plan" element={<ActivePlan />} />
-                  <Route path="upgrade-plan" element={<UpgradePlan />} />
-                  <Route
-                    path="customer-invoices"
-                    element={<CustomerInvoice />}
-                  />
-                  <Route path="transaction-log" element={<TransactionLog />} />
-                  <Route
-                    path="recharge-history"
-                    element={<RechargeHistory />}
-                  />
-                  <Route path="pay-bills" element={<PayBils />} />
-                  <Route path="report-issue" element={<ReportIssue />} />
-                  <Route path="track-status" element={<TrackStatus />} />
-                </Route>
-                {/* Default Route Handling */}
-                {/* <Route path="/" element={<RedirectBasedOnRole />} /> */}
+                    <Route path="profile" element={<Profile />} />
+                    <Route path="active-plan" element={<ActivePlan />} />
+                    <Route path="upgrade-plan" element={<UpgradePlan />} />
+                    <Route
+                      path="customer-invoices"
+                      element={<CustomerInvoice />}
+                    />
 
-                {/*              <Route path="/*" element={<ProtectedRoute element={<App />} />} /> */}
-              </Routes>
-            </BrowserRouter>
-          </LocalizationProvider>
+                    <Route
+                      path="recharge-history"
+                      element={<RechargeHistory />}
+                    />
+                    <Route path="pay-bills" element={<PayBils />} />
+                    <Route path="report-issue" element={<ReportIssue />} />
+                    <Route path="track-status" element={<TrackStatus />} />
+                  </Route>
+                  {/* Default Route Handling */}
+                  {/* <Route path="/" element={<RedirectBasedOnRole />} /> */}
+
+                  {/*              <Route path="/*" element={<ProtectedRoute element={<App />} />} /> */}
+                </Routes>
+              </BrowserRouter>
+            </LocalizationProvider>
+          </PlanNotificationProvider>
         </AuthProvider>
       </StyledEngineProvider>
     </StrictMode>

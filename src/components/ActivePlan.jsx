@@ -156,7 +156,7 @@ const ActivePlan = () => {
             break;
           case "Plan Expired":
             icon = <HighlightOffIcon />;
-            color = "default";
+            color = "error";
             break;
           default:
             icon = null;

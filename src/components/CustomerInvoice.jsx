@@ -196,12 +196,6 @@ const CustomerInvoice = () => {
       valueFormatter: (params) => dayjs(params.value).format("DD MMM YYYY")
     },
     {
-      field: "dueDate",
-      headerName: "Due Date",
-      width: 130,
-      valueFormatter: (params) => dayjs(params.value).format("DD MMM YYYY")
-    },
-    {
       field: "status", // assuming your DB returns this field
       headerName: "Payment Status",
       width: 160,
@@ -489,19 +483,6 @@ const CustomerInvoice = () => {
                               {new Date(
                                 currentInvoice.paymentDate
                               ).toLocaleString()}
-                            </Typography>
-                          </Box>
-                          <Box>
-                            <Typography
-                              variant="caption"
-                              color="text.secondary"
-                            >
-                              Due Date
-                            </Typography>
-                            <Typography variant="body2">
-                              {new Date(
-                                currentInvoice.dueDate
-                              ).toLocaleDateString()}
                             </Typography>
                           </Box>
                           <Box>

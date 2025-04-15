@@ -56,23 +56,56 @@ const AllCustomerDetails = () => {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [connectionToDelete, setConnectionToDelete] = useState(null);
   const apiRef = useGridApiRef();
-  useEffect(() => {
-    loadConnections();
-  }, []);
 
   const loadConnections = async () => {
     try {
       const response = await networkConnectionService.getAllConnection();
-      const dataWithSerialNumbers = response.data.map((item, index) => ({
-        ...item,
-        srNo: index + 1
-      }));
-      setConnections(dataWithSerialNumbers);
+
+      const dataWithStatus = await Promise.all(
+        response.data.map(async (item, index) => {
+          const today = dayjs();
+          const dueDate = dayjs(item.dueDate);
+          const daysRemaining = dueDate.diff(today, "day");
+
+          let status = item.status;
+          let needsStatusUpdate = false;
+
+          if (daysRemaining <= 0 && status === "Active") {
+            status = "Plan Expired";
+            needsStatusUpdate = true;
+          }
+
+          // Update status in DB if necessary
+          if (needsStatusUpdate) {
+            try {
+              await networkConnectionService.updateConnectionStatus(
+                item.connectionId,
+                status
+              );
+            } catch (err) {
+              console.error("Failed to update plan status:", err);
+              status = item.status; // revert if update fails
+            }
+          }
+
+          return {
+            ...item,
+            srNo: index + 1,
+            daysRemaining,
+            status
+          };
+        })
+      );
+
+      setConnections(dataWithStatus);
     } catch (error) {
       console.error("Error loading connections:", error);
     }
   };
 
+  useEffect(() => {
+    loadConnections();
+  }, []);
   const handleEditClick = (id) => () => {
     setRowModesModel({ ...rowModesModel, [id]: { mode: GridRowModes.Edit } });
   };
@@ -241,7 +274,7 @@ const AllCustomerDetails = () => {
             break;
           case "Plan Expired":
             icon = <HighlightOffIcon />;
-            color = "default";
+            color = "error";
             break;
           default:
             icon = null;
