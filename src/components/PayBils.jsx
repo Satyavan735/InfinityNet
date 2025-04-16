@@ -22,20 +22,34 @@ import {
   Tooltip
 } from "@mui/material";
 import { useAuth } from "../api/useAuth";
-import { activePlanService, networkConnectionService } from "../api/api";
-import { CheckCircle, Event, Payment, Warning } from "@mui/icons-material";
+import {
+  activePlanService,
+  networkConnectionService,
+  paymentService,
+  rechargeService
+} from "../api/api";
+import {
+  CheckCircle,
+  Event,
+  Payment,
+  Upgrade,
+  Warning
+} from "@mui/icons-material";
 import dayjs from "dayjs";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import WarningAmber from "@mui/icons-material/WarningAmber";
 import ErrorOutline from "@mui/icons-material/ErrorOutline";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
+import RazorpayPayment from "./RazorpayPayment";
+import { toast } from "react-toastify";
 
 const PayBils = () => {
   const [activePlans, setActivePlans] = useState(null);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
   const { user } = useAuth();
-
+  const { initiatePayment } = RazorpayPayment();
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const loadActivePlan = async () => {
     try {
       setLoading(true);
@@ -93,10 +107,47 @@ const PayBils = () => {
     loadActivePlan();
   }, []);
 
-  const handlePayBill = (planData) => {
+  const handlePayBill = async (planData) => {
     // Navigate to payment page or implement payment logic
     console.log("Pay bill for:", planData);
-    // navigate("/customer/payment", { state: { plan: planData } });
+    try {
+      const planPrice = parseInt(planData.planPrice.replace(/\D/g, ""));
+
+      await initiatePayment({
+        amount: planPrice.toString(),
+        planTitle: planData.planName,
+        customerName: planData.customerName,
+        customerEmail: planData.email,
+        customerPhone: planData.phone,
+        createOrder: (data) => paymentService.createOrder(data),
+        verifyPayment: (data) =>
+          rechargeService.verifyRechargePayment({
+            ...data,
+            existing_connection_id: planData.connectionId,
+            user_id: user.user_data.id
+          }),
+        onSuccess: (data) => {
+          toast.success("Recharge successful!", {
+            position: "bottom-right",
+            autoClose: 2000
+          });
+          loadActivePlan();
+        },
+        onFailure: (message) => {
+          console.log(message);
+          toast.error("Something Went Wrong!", {
+            position: "bottom-right",
+            autoClose: 2000
+          });
+        }
+      });
+    } catch (error) {
+      console.log(error);
+      toast.error("Something Went Wrong!", {
+        position: "bottom-right",
+        autoClose: 2000
+      });
+    }
   };
 
   const getStatusColor = (status) => {
@@ -125,7 +176,7 @@ const PayBils = () => {
       case "Pending":
         return <ErrorOutline />;
       case "Plan Upgraded":
-        return <UpgradeIcon />;
+        return <Upgrade />;
       case "Plan Expired":
         return <HighlightOffIcon />;
       default:
@@ -181,6 +232,8 @@ const PayBils = () => {
                         ? "#4caf50"
                         : plan.status === "Pending"
                         ? "#ff9800"
+                        : plan.status === "Plan Upgraded"
+                        ? "#1976d2"
                         : "#f44336"
                     }`
                   }}

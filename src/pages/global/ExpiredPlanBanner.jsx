@@ -16,8 +16,8 @@ const ExpiredPlanBanner = () => {
         setOpen(true);
         setTimeout(() => {
           setOpen(false);
-        }, 5000);
-      }, 15000);
+        }, 2000);
+      }, 20000);
     } else {
       setOpen(false);
       clearInterval(intervalRef.current);

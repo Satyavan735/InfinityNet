@@ -36,7 +36,7 @@ const RazorpayPayment = () => {
     verifyPayment,
     onSuccess,
     onFailure,
-    image = "/images/InfinityNetLogo.png"
+    image = `${window.location.origin}/images/InfinityNetLogo.png`
   }) => {
     try {
       if (!window.Razorpay) {

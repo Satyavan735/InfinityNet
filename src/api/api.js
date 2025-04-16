@@ -232,3 +232,22 @@ export const activePlanService={
 };
 
 
+
+
+//Payment Service
+export const rechargeService={
+    
+    //verify-payment
+    verifyRechargePayment:async(paymentData)=>{
+     
+      return await axios.post(`${API_BASE_URL}/api/recharge/verify-payment`,{
+     
+      razorpay_payment_id: paymentData.razorpay_payment_id,
+      razorpay_order_id: paymentData.razorpay_order_id,
+      razorpay_signature: paymentData.razorpay_signature,
+      existing_connection_id: paymentData.existing_connection_id,
+      user_id: paymentData.user_id
+      },{headers:getAuthHeaders("application/json")});
+    }
+};
+

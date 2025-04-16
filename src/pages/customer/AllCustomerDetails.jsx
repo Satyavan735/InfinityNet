@@ -245,7 +245,11 @@ const AllCustomerDetails = () => {
           autoFocus
         >
           {params.colDef.valueOptions.map((option) => (
-            <MenuItem key={option} value={option}>
+            <MenuItem
+              key={option}
+              value={option}
+              disabled={option === "Plan Expired"}
+            >
               {option}
             </MenuItem>
           ))}
