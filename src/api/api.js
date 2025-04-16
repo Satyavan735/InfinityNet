@@ -236,6 +236,12 @@ export const activePlanService={
 
 //Payment Service
 export const rechargeService={
+  getAllRechargeHistory:async()=>{
+    return await axios.get(`${API_BASE_URL}/api/recharge`,{headers:getAuthHeaders("application/json")});
+  },
+  getAllRechargeHistoryByUserID:async(user_id)=>{
+    return await axios.get(`${API_BASE_URL}/api/recharge/user/${user_id}`,{headers:getAuthHeaders("application/json")});
+  },
     
     //verify-payment
     verifyRechargePayment:async(paymentData)=>{
@@ -251,3 +257,27 @@ export const rechargeService={
     }
 };
 
+//Issue API
+export const issueService={
+  //Get All Issue
+  getAllIssue:async()=>{
+    return await axios.get(`${API_BASE_URL}/api/connectivity_issue`,{headers:getAuthHeaders("application/json")});
+  },
+  getAllIssueByUserID:async(user_id)=>{
+    return await axios.get(`${API_BASE_URL}/api/connectivity_issue/user/${user_id}`,{headers:getAuthHeaders("application/json")});
+  },
+  //Create new Issue
+  createIssue:async(issueData)=>{
+    return await axios.post(`${API_BASE_URL}/api/connectivity_issue`,issueData,{headers:getAuthHeaders("application/json")});
+  },
+  //Update Expense
+  updateExpense: async(id,issueData)=>{
+    return await axios.put(`${API_BASE_URL}/api/connectivity_issue/${id}`,issueData,{headers:getAuthHeaders("application/json")});
+  },
+  //Delete Issue
+  deleteIssue:async(id)=>{
+    return await axios.delete(`${API_BASE_URL}/api/connectivity_issue/${id}`,{headers:getAuthHeaders("application/json")});
+  },
+  
+
+};
