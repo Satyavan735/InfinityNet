@@ -6,24 +6,60 @@ import {
   Chip,
   CircularProgress,
   Divider,
+  MenuItem,
   Paper,
+  Select,
   Typography
 } from "@mui/material";
+import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
+import UpgradeIcon from "@mui/icons-material/Upgrade";
+import HighlightOffIcon from "@mui/icons-material/HighlightOff";
+import CloseIcon from "@mui/icons-material/Close";
+import VisibilityIcon from "@mui/icons-material/Visibility";
 import React, { useEffect, useState } from "react";
-
-import { DataGrid } from "@mui/x-data-grid";
+import {
+  Delete as DeleteIcon,
+  Edit as EditIcon,
+  ErrorOutline,
+  WarningAmber
+} from "@mui/icons-material";
+import {
+  DataGrid,
+  GridRowModes,
+  GridActionsCellItem,
+  GridRowEditStopReasons,
+  useGridApiRef
+} from "@mui/x-data-grid";
 import dayjs from "dayjs";
 import CustomToolbarDataGrid from "../../components/CustomToolbarDataGrid";
-import { issueService } from "../../api/api";
+import { issueService, staffService } from "../../api/api";
 import { useAuth } from "../../api/useAuth";
 import Header from "../../components/Header";
+import { toast } from "react-toastify";
+
+import SaveIcon from "@mui/icons-material/Save";
+import CancelIcon from "@mui/icons-material/Close";
 
 const AllReportedIssues = () => {
   const [issues, setIssues] = useState(null);
-
+  const [openDetails, setOpenDetails] = useState(false);
+  const [currentIssue, setCurrentIssue] = useState(null);
   const [loading, setLoading] = useState(true);
-
+  const [rowModesModel, setRowModesModel] = useState({});
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [issueToDelete, setIssueToDelete] = useState(null);
+  const [staff, setStaff] = useState([]);
+  const apiRef = useGridApiRef();
   const { user } = useAuth();
+  const loadStaffDetails = async () => {
+    try {
+      const response = await staffService.getAllStaff();
+
+      setStaff(response.data);
+    } catch (error) {
+      console.error("Error loading staff:", error);
+    }
+  };
   const loadIssue = async () => {
     try {
       setLoading(true);
@@ -48,7 +84,76 @@ const AllReportedIssues = () => {
   };
   useEffect(() => {
     loadIssue();
+    loadStaffDetails();
   }, []);
+
+  const handleEditClick = (id) => () => {
+    setRowModesModel({ ...rowModesModel, [id]: { mode: GridRowModes.Edit } });
+  };
+
+  const handleDeleteClick = (id) => () => {
+    const issue = issues.find((row) => row.id === id);
+    console.log("Delete Issue", issue);
+    setIssueToDelete(issue);
+    setDeleteDialogOpen(true);
+  };
+
+  const handleConfirmDelete = async () => {
+    try {
+      await issueService.deleteIssue(issueToDelete.id);
+      toast.success("Issue deleted successfully!", {
+        position: "bottom-right",
+        autoClose: 2000
+      });
+      loadIssue();
+    } catch (error) {
+      toast.error("Failed to delete Issue", {
+        position: "bottom-right",
+        autoClose: 2000
+      });
+      console.error("Error deleting Issue:", error);
+    } finally {
+      setDeleteDialogOpen(false);
+      setIssueToDelete(null);
+    }
+  };
+
+  const handleCancelClick = (id) => () => {
+    setRowModesModel({
+      ...rowModesModel,
+      [id]: { mode: GridRowModes.View, ignoreModifications: true }
+    });
+  };
+
+  const handleRowModesModelChange = (newRowModesModel) => {
+    setRowModesModel(newRowModesModel);
+  };
+
+  const handleRowEditStop = (params, event) => {
+    if (params.reason === GridRowEditStopReasons.rowFocusOut) {
+      event.defaultMuiPrevented = true;
+    }
+  };
+
+  const processRowUpdate = async (newRow) => {
+    try {
+      await issueService.updateIssue(newRow.id, {
+        status: newRow.status,
+        staff: newRow.staff
+      });
+
+      toast.success("Issue updated successfully!", {
+        position: "bottom-right"
+      });
+      await loadIssue(); // 🔁 Refresh the DataGrid with updated data
+
+      return { ...newRow }; // This tells DataGrid the update was successful
+    } catch (error) {
+      toast.error("Failed to update status");
+      console.error("Update error:", error);
+      throw error; // Let DataGrid know update failed
+    }
+  };
 
   const columns = [
     {
@@ -57,62 +162,165 @@ const AllReportedIssues = () => {
       width: 80,
       editable: false
     },
-    { field: "connectionId", headerName: "Connection ID", width: 130 },
+    { field: "connectionId", headerName: "Connection ID", width: 120 },
     { field: "customerName", headerName: "Customer Name", width: 150 },
-    { field: "issue", headerName: "Connectivity Issue", width: 350 },
+    { field: "issue", headerName: "Connectivity Issue", width: 280 },
     {
       field: "date",
       headerName: "Date",
-      width: 120,
+      width: 100,
       valueFormatter: (params) => dayjs(params.value).format("DD MMM YYYY"),
       editable: false
     },
     {
       field: "status",
       headerName: "Resolution Status",
-      width: 160,
+      width: 130,
+      editable: true,
+      type: "singleSelect",
+      valueOptions: ["Resolved", "In progress", "Pending"],
+      renderEditCell: (params) => (
+        <Select
+          value={params.value}
+          onChange={(e) =>
+            params.api.setEditCellValue({
+              id: params.id,
+              field: params.field,
+              value: e.target.value
+            })
+          }
+          fullWidth
+          autoFocus
+        >
+          {params.colDef.valueOptions.map((option) => (
+            <MenuItem key={option} value={option}>
+              {option}
+            </MenuItem>
+          ))}
+        </Select>
+      ),
       renderCell: (params) => {
-        const status = params.row.status; // get status from row
+        let icon;
+        let color;
 
-        let chipColor;
-        switch (status.toLowerCase()) {
-          case "resolved":
-            chipColor = "success";
+        switch (params.value) {
+          case "Resolved":
+            icon = <CheckCircleRoundedIcon />;
+            color = "success";
             break;
-          case "in progress":
-            chipColor = "warning";
+          case "In progress":
+            icon = <WarningAmber />;
+            color = "error";
             break;
-          case "pending":
-            chipColor = "error";
+          case "Pending":
+            icon = <ErrorOutline />;
+            color = "warning";
             break;
+
           default:
-            chipColor = "default";
+            icon = null;
+            color = "default";
         }
 
         return (
           <Box
-            sx={{
-              width: "100%",
-              height: "100%",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center"
-            }}
+            display="flex"
+            justifyContent="center"
+            alignItems="center"
+            width="100%"
+            height="100%"
           >
             <Chip
-              label={status}
-              color={chipColor}
+              icon={icon}
+              label={params.value}
+              color={color}
+              variant="outlined"
               size="small"
-              sx={{
-                fontWeight: 500,
-                textTransform: "capitalize"
-              }}
             />
           </Box>
         );
       }
     },
-    { field: "staff", headerName: "Staff Allocated", width: 180 }
+    {
+      field: "staff",
+      headerName: "Staff Allocated",
+      width: 150,
+      editable: true,
+      type: "singleSelect",
+      valueOptions: staff.map((staffMember) => staffMember.name), // Use staff names as options
+      renderEditCell: (params) => (
+        <Select
+          value={params.value || "Not Assigned"}
+          onChange={(e) =>
+            params.api.setEditCellValue({
+              id: params.id,
+              field: params.field,
+              value: e.target.value
+            })
+          }
+          fullWidth
+          autoFocus
+        >
+          <MenuItem value="Not Assigned">Not Assigned</MenuItem>
+          {staff.map((staffMember) => (
+            <MenuItem key={staffMember.id} value={staffMember.name}>
+              {staffMember.name}
+            </MenuItem>
+          ))}
+        </Select>
+      )
+    },
+
+    {
+      field: "actions",
+      headerName: "Actions",
+      width: 150,
+      type: "actions",
+      getActions: ({ id }) => {
+        const isInEditMode = rowModesModel[id]?.mode === GridRowModes.Edit;
+
+        if (isInEditMode) {
+          return [
+            <GridActionsCellItem
+              icon={<SaveIcon />}
+              label="Save"
+              onClick={() =>
+                setRowModesModel((prev) => ({
+                  ...prev,
+                  [id]: { mode: GridRowModes.View }
+                }))
+              }
+            />,
+            <GridActionsCellItem
+              icon={<CancelIcon />}
+              label="Cancel"
+              onClick={handleCancelClick(id)}
+            />
+          ];
+        }
+
+        return [
+          <GridActionsCellItem
+            icon={<VisibilityIcon />}
+            label="View"
+            onClick={() => {
+              setCurrentIssue(issues.find((row) => row.id === id));
+              setOpenDetails(true);
+            }}
+          />,
+          <GridActionsCellItem
+            icon={<EditIcon />}
+            label="Edit"
+            onClick={handleEditClick(id)}
+          />,
+          <GridActionsCellItem
+            icon={<DeleteIcon />}
+            label="Delete"
+            onClick={handleDeleteClick(id)}
+          />
+        ];
+      }
+    }
   ];
 
   return (
@@ -126,15 +334,21 @@ const AllReportedIssues = () => {
         </Box>
         <div style={{ height: 600, width: "100%" }}>
           <DataGrid
+            apiRef={apiRef}
             rows={issues}
             columns={columns}
+            getRowId={(row) => row.id}
             pageSize={10}
             rowsPerPageOptions={[10]}
-            getRowId={(row) => row.id}
             autoHeight
             slots={{ toolbar: CustomToolbarDataGrid }}
             pageSizeOptions={[10, 20, 50]}
             pagination
+            editMode="row"
+            rowModesModel={rowModesModel}
+            onRowModesModelChange={handleRowModesModelChange}
+            onRowEditStop={handleRowEditStop}
+            processRowUpdate={processRowUpdate}
             initialState={{
               pagination: { paginationModel: { pageSize: 10 } }
             }}

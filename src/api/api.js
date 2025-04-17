@@ -1,4 +1,4 @@
-/* eslint-disable no-unused-vars */
+
 
 import axios from "axios";
 
@@ -50,7 +50,7 @@ export const fetchCustomerProfile = async (id) => {
   }
 };
 //Fetach All Customer
-const fetchAllCustomers = async () => {
+export const fetchAllCustomers = async () => {
   try {
     const response = await axios.get(`${API_BASE_URL}/api/customer/all-profiles`,{headers:getAuthHeaders("application/json")});
     console.log("All Customers:", response.data);
@@ -271,13 +271,10 @@ export const issueService={
     return await axios.post(`${API_BASE_URL}/api/connectivity_issue`,issueData,{headers:getAuthHeaders("application/json")});
   },
   //Update Expense
-  updateIssueStatus: async(id,status)=>{
-    return await axios.put(`${API_BASE_URL}/api/connectivity_issue/${id}`,status,{headers:getAuthHeaders("application/json")});
+  updateIssue: async(id,issueData)=>{
+    return await axios.put(`${API_BASE_URL}/api/connectivity_issue/${id}`,issueData,{headers:getAuthHeaders("application/json")});
   },
-  //Update Expense
-  updateIssueStaff: async(id,staff)=>{
-    return await axios.put(`${API_BASE_URL}/api/connectivity_issue/staff/${id}`,staff,{headers:getAuthHeaders("application/json")});
-  },
+  
   //Delete Issue
   deleteIssue:async(id)=>{
     return await axios.delete(`${API_BASE_URL}/api/connectivity_issue/${id}`,{headers:getAuthHeaders("application/json")});
@@ -349,4 +346,96 @@ export const staffService = {
       headers: getAuthHeaders("application/json"),
     });
   },
+};
+
+
+//Company API
+export const companyService = {
+  //Get All Company
+  getAllCompanies: async () => {
+    return await axios.get(`${API_BASE_URL}/api/company-details`, {
+      headers: getAuthHeaders("application/json"),
+    });
+  },
+  //Create new Company
+  addNewCompany: async (companyData) => {
+    return await axios.post(
+      `${API_BASE_URL}/api/company-details`,
+      companyData,
+      {
+        headers: getAuthHeaders("application/json"),
+      }
+    );
+  },
+  //Update Company
+  updateCompany: async (id, companyData) => {
+    return await axios.put(
+      `${API_BASE_URL}/api/company-details/${id}`,
+      companyData,
+      {
+        headers: getAuthHeaders("application/json"),
+      }
+    );
+  },
+  //Delete Company
+  deleteCompany: async (id) => {
+    return await axios.delete(`${API_BASE_URL}/api/company-details/${id}`, {
+      headers: getAuthHeaders("application/json"),
+    });
+  },
+};
+
+//Admin API
+export const adminService = {
+  //Get All Admin
+  getAllAdmins: async () => {
+    return await axios.get(`${API_BASE_URL}/auth/admin-details`, {
+      headers: getAuthHeaders("application/json"),
+    });
+  },
+  //Create new Admin
+  addNewAdmin: async (adminData) => {
+    return await axios.post(`${API_BASE_URL}/auth/register-admin`, adminData, {
+      headers: getAuthHeaders("application/json"),
+    });
+  },
+  //Update Admin
+  updateAdmin: async (id, adminData) => {
+    return await axios.put(
+      `${API_BASE_URL}/auth/admin-details/${id}`,
+      adminData,
+      {
+        headers: getAuthHeaders("application/json"),
+      }
+    );
+  },
+  //Delete Admin
+  deleteAdmin: async (id) => {
+    return await axios.delete(`${API_BASE_URL}/auth/admin-details/${id}`, {
+      headers: getAuthHeaders("application/json"),
+    });
+  },
+};
+
+
+//Invoice API
+export const staffInvoiceService={
+  //Get All Invoice
+  getAllStaffInvoice:async()=>{
+    return await axios.get(`${API_BASE_URL}/api/staff-invoice`,{headers:getAuthHeaders("application/json")});
+  },
+  //Create new Invoice
+  createStaffInvoice:async(invoiceData)=>{
+    return await axios.post(`${API_BASE_URL}/api/staff-invoice`,invoiceData,{headers:getAuthHeaders("application/json")});
+  },
+  //Update Invoice
+  updateStaffInvoice: async(id,invoiceData)=>{
+    return await axios.put(`${API_BASE_URL}/api/staff-invoice/${id}`,invoiceData,{headers:getAuthHeaders("application/json")});
+  },
+  //Delete Invoice
+  deleteStaffInvoice:async(id)=>{
+    return await axios.delete(`${API_BASE_URL}/api/staff-invoice/${id}`,{headers:getAuthHeaders("application/json")});
+  },
+  
+
 };

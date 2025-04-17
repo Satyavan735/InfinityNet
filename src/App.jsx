@@ -9,19 +9,17 @@ import Dashboard from "./pages/dashboard/Dashboard";
 import Live from "./pages/server/Live";
 import PPPoESecret from "./pages/server/PPPoESecret";
 import AllCustomerDetails from "./pages/customer/AllCustomerDetails";
-import ManageCustomer from "./pages/customer/RechargeHistory";
+
 import AllReportedIssues from "./pages/service-issues/AllReportedIssues";
 import StaffAllocation from "./pages/service-issues/StaffAllocation";
-import TroubleshootingStatus from "./pages/service-issues/TroubleshootingStatus";
+
 import InvoicesBalances from "./pages/billing/InvoicesBalances";
 import Income from "./pages/income-expense/Income";
 import Expenses from "./pages/income-expense/Expenses";
 import StaffInvoices from "./pages/income-expense/StaffInvoices";
 import Inbox from "./pages/notifications/Inbox";
 import Outbox from "./pages/notifications/Outbox";
-import BalanceReminder from "./pages/notifications/BalanceReminder";
-import AllPaymentDetails from "./pages/payment/AllPaymentDetails";
-import ReceiptsDues from "./pages/payment/ReceiptsDues";
+
 import CompanyDetails from "./pages/settings/config/CompanyDetails";
 import AdminDetails from "./pages/settings/config/AdminDetails";
 import ManageInternetPlans from "./pages/settings/config/ManageInternetPlans";
