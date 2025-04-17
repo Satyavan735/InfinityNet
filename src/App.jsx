@@ -9,7 +9,7 @@ import Dashboard from "./pages/dashboard/Dashboard";
 import Live from "./pages/server/Live";
 import PPPoESecret from "./pages/server/PPPoESecret";
 import AllCustomerDetails from "./pages/customer/AllCustomerDetails";
-import ManageCustomer from "./pages/customer/ManageCustomer";
+import ManageCustomer from "./pages/customer/RechargeHistory";
 import AllReportedIssues from "./pages/service-issues/AllReportedIssues";
 import StaffAllocation from "./pages/service-issues/StaffAllocation";
 import TroubleshootingStatus from "./pages/service-issues/TroubleshootingStatus";
@@ -31,6 +31,7 @@ import Reports from "./pages/reports/Reports";
 import "./assets/js/icons";
 import Login from "./pages/form/Login";
 import { StyledEngineProvider } from "@mui/material/styles";
+import RechargeHistory from "./pages/customer/RechargeHistory";
 
 const App = () => {
   const [theme, colorMode] = useMode();
@@ -74,8 +75,8 @@ const App = () => {
                       element={<AllCustomerDetails />}
                     />
                     <Route
-                      path="/manage-customer"
-                      element={<ManageCustomer />}
+                      path="/recharge-history"
+                      element={<RechargeHistory />}
                     />
                     <Route
                       path="/all-reported-issues"
@@ -85,10 +86,7 @@ const App = () => {
                       path="/staff-allocation"
                       element={<StaffAllocation />}
                     />
-                    <Route
-                      path="/troubleshooting-status"
-                      element={<TroubleshootingStatus />}
-                    />
+
                     <Route
                       path="/invoices-balances"
                       element={<InvoicesBalances />}
@@ -98,15 +96,7 @@ const App = () => {
                     <Route path="/staff-invoices" element={<StaffInvoices />} />
                     <Route path="/inbox" element={<Inbox />} />
                     <Route path="/outbox" element={<Outbox />} />
-                    <Route
-                      path="/balance-reminder"
-                      element={<BalanceReminder />}
-                    />
-                    <Route
-                      path="/payment-details"
-                      element={<AllPaymentDetails />}
-                    />
-                    <Route path="/receipts-dues" element={<ReceiptsDues />} />
+
                     <Route path="/admin-details" element={<AdminDetails />} />
                     <Route
                       path="/company-details"

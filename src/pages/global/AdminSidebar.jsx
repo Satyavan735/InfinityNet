@@ -35,8 +35,6 @@ import {
   faInbox,
   faPaperPlane,
   MarkUnreadChatAltRoundedIcon,
-  faMoneyCheckDollar,
-  faReceipt,
   faScrewdriverWrench,
   faTachographDigital,
   faUserTie,
@@ -47,6 +45,7 @@ import {
   faChartPie
 } from "../../assets/js/icons"; // Import globally
 import { useAuth } from "../../api/useAuth";
+import { faSyncAlt } from "@fortawesome/free-solid-svg-icons";
 // function to generate MenuItem Dynamic
 const Item = ({ title, to, icon, selected, setSelected, isCollapsed }) => {
   const theme = useTheme();
@@ -311,9 +310,9 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
                 setSelected={setSelected}
               />
               <Item
-                title="Manage Customer"
-                to="/admin/manage-customer"
-                icon={<ManageAccountsRoundedIcon />}
+                title="Recharge History"
+                to="/admin/recharge-history"
+                icon={<FontAwesomeIcon icon={faSyncAlt} />}
                 selected={selected}
                 setSelected={setSelected}
               />
@@ -340,13 +339,6 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
                 title="Staff Allocation"
                 to="/admin/staff-allocation"
                 icon={<SupportAgentRoundedIcon />}
-                selected={selected}
-                setSelected={setSelected}
-              />
-              <Item
-                title="Troubleshooting Status"
-                to="/admin/troubleshooting-status"
-                icon={<MonitorHeartRoundedIcon />}
                 selected={selected}
                 setSelected={setSelected}
               />
@@ -427,39 +419,8 @@ const AdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
                 selected={selected}
                 setSelected={setSelected}
               />
-              <Item
-                title="Balance Reminder"
-                to="/admin/balance-reminder"
-                icon={<MarkUnreadChatAltRoundedIcon />}
-                selected={selected}
-                setSelected={setSelected}
-              />
             </SubMenu>
 
-            {/* Payment */}
-            <Typography
-              variant="h6"
-              color={colors.grey[300]}
-              sx={{ m: "15px 0 5px 20px" }}
-            >
-              Payment
-            </Typography>
-            <Item
-              title="All Payment Details"
-              to="/admin/payment-details"
-              icon={<FontAwesomeIcon icon={faMoneyCheckDollar} />}
-              selected={selected}
-              setSelected={setSelected}
-              isCollapsed={isCollapsed} // Pass this to enable tooltips
-            />
-            <Item
-              title="Receipts & Dues"
-              to="/admin/receipts-dues"
-              icon={<FontAwesomeIcon icon={faReceipt} />}
-              selected={selected}
-              setSelected={setSelected}
-              isCollapsed={isCollapsed} // Pass this to enable tooltips
-            />
             {/*Settings */}
             <Typography
               variant="h6"

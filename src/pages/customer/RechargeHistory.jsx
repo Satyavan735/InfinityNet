@@ -1,7 +1,7 @@
 import React from "react";
 
-const ManageCustomer = () => {
+const RechargeHistory = () => {
   return <div>Manage Customers</div>;
 };
 
-export default ManageCustomer;
+export default RechargeHistory;

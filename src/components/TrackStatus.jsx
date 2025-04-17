@@ -3,6 +3,7 @@
 import {
   Alert,
   Box,
+  Chip,
   CircularProgress,
   Divider,
   Paper,
@@ -70,22 +71,47 @@ const TrackStatus = () => {
     {
       field: "status",
       headerName: "Resolution Status",
-      width: 150,
-      renderCell: (params) => (
-        <Box
-          sx={{
-            color:
-              params.value === "Resolved"
-                ? "success.main"
-                : params.value === "In Progress"
-                ? "warning.main"
-                : "error.main",
-            fontWeight: "bold"
-          }}
-        >
-          {params.value}
-        </Box>
-      )
+      width: 160,
+      renderCell: (params) => {
+        const status = params.row.status; // get status from row
+
+        let chipColor;
+        switch (status.toLowerCase()) {
+          case "resolved":
+            chipColor = "success";
+            break;
+          case "in progress":
+            chipColor = "warning";
+            break;
+          case "pending":
+            chipColor = "error";
+            break;
+          default:
+            chipColor = "default";
+        }
+
+        return (
+          <Box
+            sx={{
+              width: "100%",
+              height: "100%",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center"
+            }}
+          >
+            <Chip
+              label={status}
+              color={chipColor}
+              size="small"
+              sx={{
+                fontWeight: 500,
+                textTransform: "capitalize"
+              }}
+            />
+          </Box>
+        );
+      }
     }
   ];
 

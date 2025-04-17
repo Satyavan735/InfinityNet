@@ -271,8 +271,12 @@ export const issueService={
     return await axios.post(`${API_BASE_URL}/api/connectivity_issue`,issueData,{headers:getAuthHeaders("application/json")});
   },
   //Update Expense
-  updateExpense: async(id,issueData)=>{
-    return await axios.put(`${API_BASE_URL}/api/connectivity_issue/${id}`,issueData,{headers:getAuthHeaders("application/json")});
+  updateIssueStatus: async(id,status)=>{
+    return await axios.put(`${API_BASE_URL}/api/connectivity_issue/${id}`,status,{headers:getAuthHeaders("application/json")});
+  },
+  //Update Expense
+  updateIssueStaff: async(id,staff)=>{
+    return await axios.put(`${API_BASE_URL}/api/connectivity_issue/staff/${id}`,staff,{headers:getAuthHeaders("application/json")});
   },
   //Delete Issue
   deleteIssue:async(id)=>{
@@ -280,4 +284,69 @@ export const issueService={
   },
   
 
+};
+
+
+//Server API
+export const serverService = {
+  //Get All Servers
+  getAllServers: async () => {
+    return await axios.get(`${API_BASE_URL}/api/server-details`, {
+      headers: getAuthHeaders("application/json"),
+    });
+  },
+  //Create new Server
+  addNewServer: async (serverData) => {
+    return await axios.post(`${API_BASE_URL}/api/server-details`, serverData, {
+      headers: getAuthHeaders("application/json"),
+    });
+  },
+  //Update Server
+  updateServer: async (id, serverData) => {
+    return await axios.put(
+      `${API_BASE_URL}/api/server-details/${id}`,
+      serverData,
+      {
+        headers: getAuthHeaders("application/json"),
+      }
+    );
+  },
+  //Delete Server
+  deleteServer: async (id) => {
+    return await axios.delete(`${API_BASE_URL}/api/server-details/${id}`, {
+      headers: getAuthHeaders("application/json"),
+    });
+  },
+};
+
+//Staff API
+export const staffService = {
+  //Get All Staffs
+  getAllStaff: async () => {
+    return await axios.get(`${API_BASE_URL}/api/staff-details`, {
+      headers: getAuthHeaders("application/json"),
+    });
+  },
+  //Create new Staff
+  addStaff: async (staffData) => {
+    return await axios.post(`${API_BASE_URL}/api/staff-details`, staffData, {
+      headers: getAuthHeaders("application/json"),
+    });
+  },
+  //Update Staff
+  updateStaff: async (id, staffData) => {
+    return await axios.put(
+      `${API_BASE_URL}/api/staff-details/${id}`,
+      staffData,
+      {
+        headers: getAuthHeaders("application/json"),
+      }
+    );
+  },
+  //Delete Staff
+  deleteStaff: async (id) => {
+    return await axios.delete(`${API_BASE_URL}/api/staff-details/${id}`, {
+      headers: getAuthHeaders("application/json"),
+    });
+  },
 };
