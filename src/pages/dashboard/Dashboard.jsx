@@ -63,24 +63,28 @@ const Dashboard = () => {
         // Calculate today's date
         const today = new Date().toISOString().split("T")[0];
 
+        // Helper to extract just the date part
+        const getDateOnly = (isoDate) => isoDate.split("T")[0];
         // Calculate today's income and expense
         const todayIncome = incomeRes.data.reduce((sum, income) => {
-          return income.date === today ? sum + income.amount : sum;
+          return getDateOnly(income.date) === today ? sum + income.amount : sum;
         }, 0);
 
         const todayExpense = expenseRes.data.reduce((sum, expense) => {
-          return expense.date === today ? sum + expense.amount : sum;
+          return getDateOnly(expense.date) === today
+            ? sum + expense.amount
+            : sum;
         }, 0);
 
         // Count active users (assuming status 'active')
         const activeUsers = connectionsRes.data.filter(
-          (conn) => conn.status === "active"
+          (conn) => conn.status === "Active"
         ).length;
 
         setStats({
           connections: connectionsRes.data.length,
           activeUsers,
-          customers: staffRes.data.length, // Assuming staff data includes customer count
+          customers: connectionsRes.data.length, // Assuming staff data includes customer count
           packages: packagesRes.data.length,
           invoices: billingRes.data.length,
           servers: serversRes.data.length,

@@ -70,7 +70,10 @@ const ActivePlan = () => {
       // Add serial numbers to each item
       const dataWithSerialNumbers = response.data.map((item, index) => ({
         ...item,
-        srNo: index + 1 // 1-based indexing
+        srNo: index + 1, // 1-based indexing
+        formattedConnectionDate: item.connectionDate
+          ? dayjs(item.connectionDate).format("DD MMM YYYY")
+          : "N/A"
       }));
       setActivePlans(dataWithSerialNumbers);
     } catch (err) {
@@ -89,6 +92,8 @@ const ActivePlan = () => {
       }
     });
   };
+  console.log(activePlans);
+
   const columns = [
     {
       field: "srNo",
@@ -123,10 +128,9 @@ const ActivePlan = () => {
       editable: false
     },
     {
-      field: "connectionDate",
+      field: "formattedConnectionDate",
       headerName: "Connection Date",
       width: 170,
-      valueFormatter: (params) => dayjs(params.value).format("DD MMM YYYY"),
       editable: false
     },
     {

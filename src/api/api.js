@@ -206,7 +206,7 @@ export const networkConnectionService={
   
   //Update Status
   updateConnectionStatus: async(connection_id,status)=>{
-    return await axios.put(`${API_BASE_URL}/api/network-connections/${connection_id}`,status,{headers:getAuthHeaders("application/json")});
+    return await axios.put(`${API_BASE_URL}/api/network-connections/${connection_id}`,{status},{headers:getAuthHeaders("application/json")});
   },
   //Delete Connection
   deleteConnection:async(connection_id)=>{

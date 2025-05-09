@@ -91,6 +91,9 @@ const AllCustomerDetails = () => {
           return {
             ...item,
             srNo: index + 1,
+            formattedDate: item.connectionDate
+              ? dayjs(item.connectionDate).format("DD MMM YYYY")
+              : "N/A",
             daysRemaining,
             status
           };
@@ -160,9 +163,7 @@ const AllCustomerDetails = () => {
     try {
       await networkConnectionService.updateConnectionStatus(
         newRow.connectionId,
-        {
-          status: newRow.status
-        }
+        newRow.status // just the status string directly
       );
 
       toast.success("Status updated successfully!", {
@@ -212,10 +213,10 @@ const AllCustomerDetails = () => {
       editable: false
     },
     {
-      field: "connectionDate",
+      field: "formattedDate",
       headerName: "Connection Date",
       width: 150,
-      valueFormatter: (params) => dayjs(params.value).format("DD MMM YYYY"),
+      //valueFormatter: (params) => dayjs(params.value).format("DD MMM YYYY"),
       editable: false
     },
     {

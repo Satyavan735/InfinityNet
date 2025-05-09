@@ -38,7 +38,10 @@ const TrackStatus = () => {
       // Add serial numbers after sorting
       const dataWithSerialNumbers = sortedData.map((item, index) => ({
         ...item,
-        srNo: index + 1 // 1-based indexing
+        srNo: index + 1, // 1-based indexing
+        formattedDate: item.date
+          ? dayjs(item.date).format("DD MMM YYYY")
+          : "N/A"
       }));
 
       setIssues(dataWithSerialNumbers);
@@ -62,10 +65,10 @@ const TrackStatus = () => {
     { field: "connectionId", headerName: "Connection ID", width: 200 },
     { field: "issue", headerName: "Connectivity Issue", width: 450 },
     {
-      field: "date",
+      field: "formattedDate",
       headerName: "Date",
       width: 170,
-      valueFormatter: (params) => dayjs(params.value).format("DD MMM YYYY"),
+      // valueFormatter: (params) => dayjs(params.value).format("DD MMM YYYY"),
       editable: false
     },
     {

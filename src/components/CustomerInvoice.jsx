@@ -69,7 +69,10 @@ const CustomerInvoice = () => {
       // Add serial numbers to each item
       const dataWithSerialNumbers = response.data.map((item, index) => ({
         ...item,
-        srNo: index + 1 // 1-based indexing
+        srNo: index + 1, // 1-based indexing
+        formattedPaymentDate: item.paymentDate
+          ? dayjs(item.paymentDate).format("DD MMM YYYY")
+          : "N/A"
       }));
       setInvoices(dataWithSerialNumbers);
     } catch (error) {
@@ -190,10 +193,10 @@ const CustomerInvoice = () => {
     { field: "amount", headerName: "Amount", width: 110 },
 
     {
-      field: "paymentDate",
+      field: "formattedPaymentDate",
       headerName: "Payment Date",
-      width: 130,
-      valueFormatter: (params) => dayjs(params.value).format("DD MMM YYYY")
+      width: 130
+      // valueFormatter: (params) => dayjs(params.value).format("DD MMM YYYY")
     },
     {
       field: "status", // assuming your DB returns this field

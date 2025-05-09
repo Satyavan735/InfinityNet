@@ -46,7 +46,10 @@ const Expenses = () => {
       // Add serial numbers to each item
       const dataWithSerialNumbers = response.data.map((item, index) => ({
         ...item,
-        srNo: index + 1 // 1-based indexing
+        srNo: index + 1, // 1-based indexing
+        formattedDate: item.date
+          ? dayjs(item.date).format("DD MMM YYYY")
+          : "N/A"
       }));
       setExpenses(dataWithSerialNumbers);
     } catch (error) {
@@ -90,10 +93,10 @@ const Expenses = () => {
     { field: "amount", headerName: "Amount", width: 200 },
     { field: "type_of_expense", headerName: "Type of Expense", width: 250 },
     {
-      field: "date",
+      field: "formattedDate",
       headerName: "Date",
-      width: 180,
-      valueFormatter: (params) => dayjs(params.value).format("DD MMM YYYY")
+      width: 180
+      //valueFormatter: (params) => dayjs(params.value).format("DD MMM YYYY")
     },
     { field: "created_by", headerName: "Created By", width: 250 },
     {

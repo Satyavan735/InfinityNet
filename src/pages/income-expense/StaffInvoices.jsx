@@ -55,7 +55,10 @@ const StaffInvoices = () => {
       // Add serial numbers to each item
       const dataWithSerialNumbers = response.data.map((item, index) => ({
         ...item,
-        srNo: index + 1 // 1-based indexing
+        srNo: index + 1, // 1-based indexing
+        formattedDate: item.date
+          ? dayjs(item.date).format("DD MMM YYYY")
+          : "N/A"
       }));
       setInvoices(dataWithSerialNumbers);
     } catch (error) {
@@ -106,9 +109,9 @@ const StaffInvoices = () => {
     { field: "amount", headerName: "Amount" },
 
     {
-      field: "date",
-      headerName: "Payment Date",
-      valueFormatter: (params) => dayjs(params.value).format("DD MMM YYYY")
+      field: "formattedDate",
+      headerName: "Payment Date"
+      //valueFormatter: (params) => dayjs(params.value).format("DD MMM YYYY")
     },
     {
       field: "paymentStatus", // assuming your DB returns this field
@@ -197,7 +200,7 @@ const StaffInvoices = () => {
           }}
           style={{ marginBottom: 16 }}
         >
-          Add New Income
+          Add New Invoice
         </Button>
 
         <DataGrid

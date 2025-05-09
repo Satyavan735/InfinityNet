@@ -37,7 +37,13 @@ const RechargeHistory = () => {
       // Add serial numbers after sorting
       const dataWithSerialNumbers = sortedData.map((item, index) => ({
         ...item,
-        srNo: index + 1 // 1-based indexing
+        srNo: index + 1, // 1-based indexing
+        formattedPaymentDate: item.paymentDate
+          ? dayjs(item.paymentDate).format("DD MMM YYYY")
+          : "N/A",
+        formattedDueDate: item.dueDate
+          ? dayjs(item.dueDate).format("DD MMM YYYY")
+          : "N/A"
       }));
 
       setRecharges(dataWithSerialNumbers);
@@ -67,18 +73,18 @@ const RechargeHistory = () => {
       width: 150
     },
     {
-      field: "paymentDate",
+      field: "formattedPaymentDate",
       headerName: "Payment Date",
-      width: 170,
-      valueFormatter: (params) =>
-        dayjs(params.value).format("DD MMM YYYY, hh:mm A")
+      width: 170
+      // valueFormatter: (params) =>
+      //   dayjs(params.value).format("DD MMM YYYY, hh:mm A")
     },
     {
-      field: "dueDate",
+      field: "formattedDueDate",
       headerName: "Due Date",
-      width: 170,
-      valueFormatter: (params) =>
-        dayjs(params.value).format("DD MMM YYYY, hh:mm A")
+      width: 170
+      // valueFormatter: (params) =>
+      //   dayjs(params.value).format("DD MMM YYYY, hh:mm A")
     },
     {
       field: "status",

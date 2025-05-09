@@ -20,22 +20,38 @@ import PackageForm from "../settings/config/PackageForm";
 import CloseIcon from "@mui/icons-material/Close";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import CustomToolbarDataGrid from "../../components/CustomToolbarDataGrid";
+import dayjs from "dayjs";
 const InvoicesBalances = () => {
   const [Invoices, setInvoices] = useState([]);
   const [currentInvoice, setCurrentInvoice] = useState(null);
   const [openDetails, setOpenDetails] = useState(false);
-  useEffect(() => {
-    loadInvoices();
-  }, []);
 
   const loadInvoices = async () => {
     try {
       const response = await billingService.getAllBillingDetails();
-      setInvoices(response.data);
+      const sortedData = response.data.sort(
+        (a, b) => new Date(b.date) - new Date(a.date) // Optional: sort by date descending
+      );
+
+      const dataWithSerialNumbers = sortedData.map((item, index) => ({
+        ...item,
+        srNo: index + 1,
+        formattedPaymentDate: item.paymentDate
+          ? dayjs(item.paymentDate).format("DD MMM YYYY")
+          : "N/A",
+        formattedDueDate: item.dueDate
+          ? dayjs(item.dueDate).format("DD MMM YYYY")
+          : "N/A"
+      }));
+
+      setInvoices(dataWithSerialNumbers);
     } catch (error) {
       console.error("Error loading Invoices:", error);
     }
   };
+  useEffect(() => {
+    loadInvoices();
+  }, []);
   const handleDelete = async (invoice_id) => {
     try {
       await billingService.deleteInvoice(invoice_id);
@@ -52,8 +68,18 @@ const InvoicesBalances = () => {
     { field: "planName", headerName: "Plan" },
     { field: "amount", headerName: "Amount" },
 
-    { field: "paymentDate", headerName: "Payment Date" },
-    { field: "dueDate", headerName: "Due Date" },
+    {
+      field: "formattedPaymentDate",
+      headerName: "Payment Date"
+      // valueFormatter: (params) =>
+      //   dayjs(params.value).format("DD MMM YYYY, hh:mm A")
+    },
+    {
+      field: "formattedDueDate",
+      headerName: "Due Date"
+      // valueFormatter: (params) =>
+      //   dayjs(params.value).format("DD MMM YYYY, hh:mm A")
+    },
     {
       field: "status", // assuming your DB returns this field
       headerName: "Payment Status",

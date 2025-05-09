@@ -80,10 +80,12 @@ const Reports = () => {
           connectionsRes?.data || []
         );
         const serverDistribution = processServerData(serversRes?.data || []);
-        const customerGrowth = processCustomerGrowth(customersRes?.data || []);
+        const customerGrowth = processCustomerGrowth(
+          connectionsRes?.data || []
+        );
 
         setChartData({
-          customers: customersRes?.data || [],
+          customers: connectionsRes?.data || [],
           connections: connectionsRes?.data || [],
           invoices: invoicesRes?.data || [],
           income: incomeRes?.data || [],
@@ -164,7 +166,7 @@ const Reports = () => {
     const locationCount = {};
 
     servers.forEach((server) => {
-      const location = server.location || "Unknown";
+      const location = server.location || "Pune";
       locationCount[location] = (locationCount[location] || 0) + 1;
     });
 
@@ -439,7 +441,7 @@ const Reports = () => {
               <Typography variant="h6">Active Connections</Typography>
               <Typography variant="h4">
                 {
-                  chartData.connections.filter((c) => c.status === "active")
+                  chartData.connections.filter((c) => c.status === "Active")
                     .length
                 }
               </Typography>

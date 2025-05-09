@@ -15,6 +15,7 @@ import { DataGrid } from "@mui/x-data-grid";
 import CloseIcon from "@mui/icons-material/Close";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import CustomToolbarDataGrid from "../../components/CustomToolbarDataGrid";
+import dayjs from "dayjs";
 
 const RechargeHistory = () => {
   const [recharges, setRecharges] = useState([]);
@@ -28,7 +29,22 @@ const RechargeHistory = () => {
   const loadRecharges = async () => {
     try {
       const response = await rechargeService.getAllRechargeHistory();
-      setRecharges(response.data);
+      const sortedData = response.data.sort(
+        (a, b) => new Date(b.date) - new Date(a.date) // Optional: sort by date descending
+      );
+
+      const dataWithSerialNumbers = sortedData.map((item, index) => ({
+        ...item,
+        srNo: index + 1,
+        formattedPaymentDate: item.paymentDate
+          ? dayjs(item.paymentDate).format("DD MMM YYYY")
+          : "N/A",
+        formattedDueDate: item.dueDate
+          ? dayjs(item.dueDate).format("DD MMM YYYY")
+          : "N/A"
+      }));
+
+      setRecharges(dataWithSerialNumbers);
     } catch (error) {
       console.error("Error loading recharge history:", error);
     }
@@ -42,16 +58,18 @@ const RechargeHistory = () => {
     { field: "amount", headerName: "Amount", width: 120 },
     { field: "currency", headerName: "Currency", width: 100 },
     {
-      field: "paymentDate",
+      field: "formattedPaymentDate",
       headerName: "Payment Date",
-      width: 150,
-      valueFormatter: (params) => new Date(params.value).toLocaleString()
+      width: 150
+      // valueFormatter: (params) =>
+      //   dayjs(params.value).format("DD MMM YYYY, hh:mm A")
     },
     {
-      field: "dueDate",
+      field: "formattedDueDate",
       headerName: "Due Date",
-      width: 150,
-      valueFormatter: (params) => new Date(params.value).toLocaleDateString()
+      width: 150
+      // valueFormatter: (params) =>
+      //   dayjs(params.value).format("DD MMM YYYY, hh:mm A")
     },
     {
       field: "status",
