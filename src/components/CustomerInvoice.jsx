@@ -298,19 +298,18 @@ const CustomerInvoice = () => {
               <DataGrid
                 rows={Invoices}
                 columns={columns}
-                pageSize={10}
                 rowsPerPageOptions={[10]}
                 getRowId={(row) => row.id}
                 autoHeight
                 slots={{ toolbar: PrimaryToolbar }}
-                pageSizeOptions={[10, 20, 50]}
+                pageSizeOptions={[5, 10, 20, 50]}
                 pagination
                 initialState={{
-                  pagination: { paginationModel: { pageSize: 10 } }
+                  pagination: { paginationModel: { pageSize: 5 } }
                 }}
                 sx={{
                   maxHeight: "70vh", // Maximum height it can grow to
-                  minHeight: "200px", // Minimum height when empty
+                  minHeight: "400px", // Minimum height when empty
                   // Remove extra padding/margin
                   "& .MuiDataGrid-footerContainer": {
                     padding: "0 !important"
